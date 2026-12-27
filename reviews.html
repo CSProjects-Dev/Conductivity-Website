@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parent &amp; Student Reviews - Conductivity</title>
+ <link rel="icon" type="image/png" href="images/conductivity.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shell.css"><link rel="stylesheet" href="reviews.css"></head>
+<body>
+<header id="nav"><a href="index.html" class="logo"><img src="images/logo.png" alt="Conductivity"></a>
+<button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+<nav id="menu"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html" >Services</a><a href="Edu-Directory.html" class=active>Education Directory</a><a href="how-we-work.html">How We Work</a><a href="contact.html" class="btn red">Contact Us</a></nav></header>
+<main id="home" class="page">
+<div class="page-banner" style="--img:url(images/edu-dir-img.jpg)"><h1>Parent &amp; Student Reviews</h1><p>Experiences of schools, colleges and universities</p></div>
+<section class="rv">
+  <p class="note"><b>Sample reviews only.</b> The entries below are made-up examples of the layout. They are not about any real institution.</p>
+  <div class="sum"><div class="score"><b id="avg">0.0</b><span class="st" id="avgStars"></span><small id="total"></small></div><div id="bars"></div><a href="#write" class="btn red">Write a review</a></div>
+  <div class="tools"><button class="on" data-t="all">All</button><button data-t="School">Schools</button><button data-t="College">Colleges</button><button data-t="University">Universities</button>
+    <input id="q" type="search" placeholder="Search by name" aria-label="Search by name"><select id="sort" aria-label="Sort reviews"><option value="new">Newest first</option><option value="high">Highest rated</option><option value="low">Lowest rated</option></select></div>
+  <div class="list" id="list"></div>
+  <form id="rform" class="write"><h2 id="write">Write a Review</h2>
+    <label>Institution name *<input name="institution" list="names" required></label><datalist id="names"><option value="ACE School"><option value="Adamjee Govt. Science College"><option value="Aga Khan School Kharadhar"><option value="Aga Khan University (AKU)"><option value="Al-Hamd College of Professional Education"><option value="Al-Khair College of Higher Education"><option value="Alliance Schools Gulshan-e-Hadeed Campus I"><option value="Altamash Institute of Dental Medicine"><option value="Army Public College COD"><option value="BAMM. PECHS Govt. College for Women"><option value="Bahria College Karsaz"><option value="Bahria Foundation College Nazimabad"><option value="Bahria University Karachi Campus"><option value="Baqai Medical University"><option value="Bay View Academy Defence Campus"><option value="Benazir Bhutto Shaheed University Lyari"><option value="Bright House Grammar School"><option value="CAMS College of Accounting &amp; Management Sciences"><option value="Cantt Public PG College for Women"><option value="Chiniot Islamia College"><option value="Civilizations Public School"><option value="College of Occupational Therapy, JPMC"><option value="College of Physiotherapy, JPMC"><option value="Commander Academy"><option value="DHA Suffa University (DSU)"><option value="Dadabhoy Institute of Higher Education (DIHE)"><option value="Dawood University of Engineering &amp; Technology (DUET)"><option value="Degree Arts/Science/Commerce College Landhi/Korangi"><option value="Denning Institute of Technology &amp; Entrepreneurship (DITE)"><option value="Dow University of Health Sciences (DUHS)"><option value="Fatima Jinnah Dental College"><option value="Fatimiyah College"><option value="Federal Urdu University of Arts, Sciences &amp; Technology (FUUAST) — Karachi Campus"><option value="Flamingo Grammar School"><option value="Foundation Public School Gulshan"><option value="Generation&#x27;s School North Campus"><option value="Govt Girls Higher Secondary School Gulshan-e-Hadeed"><option value="Govt. College for Commerce &amp; Economics"><option value="Govt. College of Education"><option value="Govt. D.J. Science College"><option value="Govt. Degree Girls Science/Commerce College"><option value="Govt. Degree Science College Malir"><option value="Govt. Degree Science College Malir Cantt"><option value="Govt. Elementary College, Hussainabad"><option value="Govt. Elementary College, Qasimabad (Liaquatabad)"><option value="Govt. Islamia Arts/Commerce College"><option value="Govt. Islamia Science College"><option value="Govt. Jamia Millia College of Education"><option value="Govt. Khursheed Girls College"><option value="Govt. Sir Syed Girls College"><option value="Greenwich University"><option value="Habib Public School"><option value="Habib University"><option value="Hamdard College of Science &amp; Commerce"><option value="Hamdard University"><option value="Happy Palace Grammar School Block-I 3"><option value="Happy Palace Grammar School Campus I-1"><option value="Happy Palace Grammar School Campus J-1"><option value="Happy Palace Grammar School Campus J-2"><option value="Happy Palace School Gulistan-e-Johar"><option value="ILMA University"><option value="Indus University"><option value="Indus Valley School of Art and Architecture (IVS)"><option value="Institute of Business Administration (IBA)"><option value="Institute of Business Education"><option value="Institute of Business Management (IoBM)"><option value="Iqra University"><option value="Isra University — Karachi Campus"><option value="Jahangir Siddiqui Academy for the Deaf"><option value="Jinnah Medical &amp; Dental College"><option value="Jinnah Sindh Medical University (JSMU)"><option value="Jinnah University for Women (JUW)"><option value="KASB Institute of Technology (KASBIT)"><option value="Karachi American School"><option value="Karachi Institute of Economics &amp; Technology (KIET)"><option value="Karachi Institute of Health Sciences (KIHS)"><option value="Karachi Medical &amp; Dental College"><option value="Karachi Public School"><option value="Karachi School for Business &amp; Leadership (KSBL)"><option value="Liaquat College of Medicine &amp; Dentistry"><option value="Liaquat National Medical College"><option value="Liaquat National School of Physiotherapy"><option value="Ma Ayesha Institute of Education and Allied Health Sciences"><option value="Memon College of Physical &amp; Rehabilitative Medicine"><option value="Mohammad Ali Jinnah University (MAJU)"><option value="Mohammad Bin Qasim Medical &amp; Dental College"><option value="NED University of Engineering &amp; Technology"><option value="New Fazaia Intermediate College, Base Faisal"><option value="Newport Institute of Communications &amp; Economics"><option value="Nixor College DHA"><option value="PAF Falcon Complex School"><option value="PAF Intermediate College Masroor"><option value="PECHS Girls&#x27; School"><option value="Pak Askari Intermediate College"><option value="Pak Turk Maarif International School &amp; College"><option value="Pakistan Institute of Rehabilitation &amp; Medical Sciences (PIRMS)"><option value="Pakistan Shipowners Govt. College"><option value="Preston University Karachi"><option value="Quaid-e-Azam Rangers Public College"><option value="Roots International Schools Hamilton"><option value="S.M. Public Academy Campus 2"><option value="S.M. Public Academy Campus 4"><option value="SSAT Degree College"><option value="Shah Commerce College"><option value="Shah Commerce College Gulshan Campus"><option value="Shaheed Benazir Bhutto City University"><option value="Shaheed Zulfikar Ali Bhutto Institute of Science &amp; Technology (SZABIST)"><option value="Shaheed Zulfiqar Ali Bhutto University of Law (SZABUL)"><option value="Sindh Madressatul Islam University (SMIU)"><option value="Sir Syed College of Medical Sciences for Girls"><option value="Sir Syed University of Engineering &amp; Technology (SSUET)"><option value="St. Patrick&#x27;s High School"><option value="Taqwa Institute of Physiotherapy &amp; Health Sciences"><option value="Textile Institute of Pakistan (TIP)"><option value="The Academy"><option value="The Brighton School"><option value="The Caspian College"><option value="The City School Darakhshan Campus"><option value="The City School Gulshan-e-Hadeed Campus"><option value="The City School Johar Campus"><option value="The City School Junior Campus B"><option value="The City School Junior-A F.B. Area"><option value="The City School North Nazimabad Boys Campus"><option value="The City School North Nazimabad Junior C"><option value="The City School University Road Campus"><option value="The Lab School"><option value="The Mama Parsi Girls&#x27; Secondary School"><option value="The Smart College Gulshan Campus"><option value="United Charter Schools North Nazimabad Block J"><option value="United College of Physical Therapy (UCPT)"><option value="University of Karachi (UoK)"><option value="Usman Public School System Campus 16"><option value="Usman Public School System Campus 18"><option value="Usman Public School System Campus 2"><option value="Usman Public School System Campus 20"><option value="Usman Public School System Campus 33"><option value="Ziauddin University"></datalist>
+    <label>Type *<select name="type" required><option value="">Please select</option><option>School</option><option>College</option><option>University</option></select></label>
+    <label>Your name *<input name="name" required></label>
+    <label>You are a *<select name="role" required><option value="">Please select</option><option>Parent</option><option>Student</option><option>Former student</option></select></label>
+    <fieldset><legend>Your rating *</legend><div class="rate"><input type="radio" name="rating" id="r5" value="5" required><label for="r5" title="5 out of 5">★<span class="sr">5 stars</span></label><input type="radio" name="rating" id="r4" value="4" required><label for="r4" title="4 out of 5">★<span class="sr">4 stars</span></label><input type="radio" name="rating" id="r3" value="3" required><label for="r3" title="3 out of 5">★<span class="sr">3 stars</span></label><input type="radio" name="rating" id="r2" value="2" required><label for="r2" title="2 out of 5">★<span class="sr">2 stars</span></label><input type="radio" name="rating" id="r1" value="1" required><label for="r1" title="1 out of 5">★<span class="sr">1 stars</span></label></div></fieldset>
+    <label class="wide">Your review *<textarea name="review" rows="4" minlength="20" maxlength="600" required></textarea></label>
+    <label class="wide ok"><input type="checkbox" required> This is my own experience, and it may be published with my name. *</label>
+    <button class="btn red wide">Send review</button><p class="wide" id="msg" role="status">Reviews are checked by our team before they appear.</p>
+  </form>
+</section>
+</main>
+<footer class="site">
+  <div class="cols">
+    <div>
+      <span class="chip"><img src="images/logo.png" onerror="this.onerror=null;this.src='images/logo.png'" alt="Conductivity"></span>
+      <p>Connecting talent. Creating opportunity.</p>
+      <div class="social">
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="index.html#solutions">Solutions</a>
+      <a href="how-we-work.html">How We Work</a>
+      <a href="Edu-Directory.html">Education Directory</a>
+          </div>
+    <div>
+      <h4>Services</h4>
+      <a href="services.html">HR Solutions</a>
+      <a href="services.html">Tech / Info</a>
+      <a href="services.html">Leadership</a>
+      <a href="services.html">EOR / PEO / ODE Training</a>
+      <a href="services.html">Training &amp; Development</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><i class="fa-solid fa-location-dot"></i> B-65, Block 2. Gulshan-e-Iqbal, Karachi, Pakistan.</p>
+      <a href="mailto:info@example.com"><i class="fa-solid fa-envelope"></i> info@example.com</a>
+      <p><i class="fa-solid fa-phone"></i> +92 21 34800809, +92 21 34832777 </p>
+      <p><i class="fa-solid fa-clock"></i> Office hours: add here</p>
+    </div>
+  </div>
+  <div class="legal">
+    <span>© <span id="year">2026</span> Conductivity. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></span>
+  </div>
+</footer>
+<div id="progress"></div><a href="#" id="top" aria-label="Back to top">↑</a>
+<script src="shell.js"></script>
+<script src="script.js"></script>
+<script src="reviews.js"></script>
+</body></html>

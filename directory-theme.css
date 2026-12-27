@@ -1,0 +1,37 @@
+/* Makes the Education Directory match the other pages */
+:root{--brand:#121142;--accent:#e31b23;--accent-2:#c4141b;--surface:#f3f4f9}
+body,button,input,select,textarea,.card-name,.uni-card-name,h3,h4,.mt-title{font-family:var(--sans)!important}
+h1,h2{font-family:var(--serif)!important}
+#menu a,footer.site a{line-height:normal}
+
+/* Same page banner as About, Services and Contact */
+main.page{display:block;padding-top:var(--head);background:var(--surface)}
+.page-banner{margin:16px 16px 0;padding:70px 6%;border-radius:26px;text-align:center;color:#fff;background:linear-gradient(#121142d9,#121142d9),var(--img) center/cover #121142;animation:dirIn .8s both}
+.page-banner h1{font-size:clamp(34px,5vw,60px);line-height:1.2;margin:0 0 10px}
+.page-banner p{margin:0}
+@keyframes dirIn{from{opacity:0;transform:translateY(40px)}}
+
+/* Same section headings */
+.dir-intro{text-align:center;padding:70px 6% 36px}
+.dir-intro h2,.guide-head h2,main>section h2{font-size:clamp(28px,3.6vw,46px)!important;line-height:1.25;color:var(--brand)}
+.dir-intro h2 em{font-style:normal;color:var(--accent)}
+.dir-intro h2::after,.guide-head h2::after,main>section:not(.dir-intro):not(.guide) h2::after{content:"";display:block;width:84px;height:5px;margin:14px auto 0;border-radius:5px;background:linear-gradient(90deg,var(--accent) 65%,#9a9bc4 65%)}
+.dir-intro>p{margin:16px auto 32px;max-width:62ch;line-height:1.8}
+
+/* Same white cards with a red base line */
+.dir-intro .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:900px;margin:0 auto;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none}
+.dir-intro .hero-stat{padding:24px 12px;border:0;border-bottom:5px solid var(--accent);border-radius:20px;background:#fff;box-shadow:0 12px 30px #1211421a;transition:transform .3s}
+.dir-intro .hero-stat:hover{transform:translateY(-8px)}
+.dir-intro .hero-stat strong{display:block;font:800 36px var(--serif);color:var(--brand)}
+.dir-intro .hero-stat span{font-size:12px;font-weight:700;color:#626477}
+.main-tabs{margin:0 auto!important}
+.main-tab,.card,.uni-card,.guide-card,.filter-panel{border-radius:20px!important;box-shadow:0 12px 30px #1211421a!important}
+.main-tab,.card,.uni-card,.guide-card{border-bottom:5px solid var(--accent)!important}
+.main-tab.active{background:var(--brand)!important}
+.main-tab.active .mt-title,.main-tab.active .mt-sub{color:#fff!important}
+.card:hover,.uni-card:hover,.guide-card:hover,.main-tab:hover{transform:translateY(-8px);box-shadow:0 24px 44px #12114233!important}
+.filter-btns .btn{border-radius:40px!important}
+.sub-tab{border-radius:40px!important}
+.guide{background:var(--surface)}
+main{padding-bottom:64px!important}
+@media(max-width:600px){.page-banner{margin:10px 10px 0;padding:44px 6%}.dir-intro{padding:48px 5% 28px}.dir-intro .hero-stats{gap:10px}.dir-intro .hero-stat strong{font-size:26px}}
