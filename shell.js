@@ -17,6 +17,29 @@
   `;
   document.head.appendChild(style);
 
+  // Blog dropdown under About Us (added on every page that loads this file)
+  const about = document.querySelector('#menu a[href="about.html"]');
+  if (about) {
+    const dd = document.createElement('div');
+    dd.className = 'dd';
+    about.before(dd);
+    dd.innerHTML = '<button type="button" aria-label="Show About Us menu" aria-expanded="false"><span class="dd-arrow"></span></button><div class="dd-list"><a href="blog.html"><span>Blogs</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></div>';
+    dd.prepend(about);
+    const btn = dd.querySelector('button');
+    const set = open => { dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+    btn.onclick = () => set(!dd.classList.contains('open'));
+    addEventListener('click', e => { if (!dd.contains(e.target)) set(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    if (location.pathname.endsWith('blog.html')) { about.classList.add('active'); dd.querySelector('.dd-list a[href="blog.html"]').classList.add('active'); }
+  }
+
+  // Large faded brand name with moving waves at the bottom of the footer
+  const foot = document.querySelector('footer.site');
+  if (foot) {
+    const wave = '<svg class="ft-wave" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60Q150 0 300 60T600 60T900 60T1200 60T1500 60T1800 60T2100 60T2400 60V120H0Z"/></svg>';
+    foot.insertAdjacentHTML('beforeend', `<div class="ft-mark" aria-hidden="true"><svg class="ft-word" viewBox="0 0 1200 235" preserveAspectRatio="xMidYMax meet"><text x="0" y="175" font-size="220" textLength="1200" lengthAdjust="spacingAndGlyphs">Conductivity</text></svg>${wave}${wave}</div>`);
+  }
+
   el('burger').onclick = () => el('burger').setAttribute('aria-expanded', el('menu').classList.toggle('open'));
 
   function onScroll() {

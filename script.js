@@ -119,49 +119,33 @@ if (cases.length) {
   stack();
 }
 
-/* The Role of Conductivity: scrolling sends current from the centre to each
-   group, one after another, and lights up the matching card */
-if ($('roleFlow')) {
-  const box = $('roleFlow');
-  const cards = [...box.querySelectorAll('.rl-card')];
-  const nodes = [...box.querySelectorAll('.rl-node')];
-  const wires = [...box.querySelectorAll('.rl-wire')];
-  const update = () => {
-    let on = -1, sum = 0;
-    cards.forEach((c, n) => {
-      // 0 when the card enters the lower part of the screen, 1 when it is in reading position
-      const t = Math.min(1, Math.max(0, (innerHeight * .92 - c.getBoundingClientRect().top) / (innerHeight * .34)));
-      wires[n].style.setProperty('--t', t);
-      wires[n].classList.toggle('lit', t === 1);
-      nodes[n].classList.toggle('lit', t === 1);
-      sum += t;
-      if (t === 1) on = n;
-    });
-    cards.forEach((c, n) => c.classList.toggle('on', n === on));
-    nodes.forEach((b, n) => {
-      b.classList.toggle('on', n === on);
-      n === on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
-    });
-    box.style.setProperty('--p', sum / cards.length);
-    if ($('roleNum').textContent !== String(on + 1)) {
-      $('roleNum').textContent = on + 1;
-      if (!calm) $('roleNum').animate([{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 350, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    }
+/* The Role of Conductivity: sliding panels joined by a live wire */
+if ($('current')) {
+  const box = $('current'), track = box.querySelector('.cr-track');
+  const slides = [...track.children], tabs = [...box.querySelectorAll('.cr-line button')];
+  const play = box.querySelector('.cr-play');
+  let at = 0, paused = calm, hover = false, seen = false;
+  const mark = n => {
+    at = n;
+    box.style.setProperty('--p', n / (slides.length - 1));
+    tabs.forEach((t, k) => { t.classList.toggle('on', k === n); t.classList.toggle('lit', k <= n); t.setAttribute('aria-pressed', k === n); });
+    slides.forEach((p, k) => p.classList.toggle('on', k === n));
   };
-  addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
-  update();
-
-  // Click a group in the diagram to jump to its card
-  nodes.forEach((b, n) => b.onclick = () =>
-    cards[n].scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }));
-
-  // Soft light follows the mouse inside a card
-  cards.forEach(c => c.addEventListener('pointermove', e => {
-    const r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    c.style.setProperty('--my', `${e.clientY - r.top}px`);
-  }));
+  const go = n => {
+    n = (n + slides.length) % slides.length;
+    track.scrollTo({ left: n * track.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+  };
+  const label = () => { play.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;'; play.setAttribute('aria-label', paused ? 'Play slides' : 'Pause slides'); };
+  track.addEventListener('scroll', () => { const n = Math.round(track.scrollLeft / track.clientWidth); if (n !== at) mark(n); }, { passive: true });
+  tabs.forEach((t, k) => t.onclick = () => { paused = true; label(); go(k); });
+  box.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { paused = true; label(); go(at + +b.dataset.go); });
+  play.onclick = () => { paused = !paused; label(); };
+  box.onpointerenter = () => hover = true;
+  box.onpointerleave = () => hover = false;
+  addEventListener('resize', () => track.scrollTo({ left: at * track.clientWidth }));
+  new IntersectionObserver(e => seen = e[0].isIntersecting, { threshold: .4 }).observe(box);
+  setInterval(() => { if (!paused && !hover && seen && !box.contains(document.activeElement)) go(at + 1); }, 4500);
+  mark(0); label();
 }
 
 if ($('slider')) {

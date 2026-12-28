@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog - Conductivity Career & HR Solutions</title>
+ <link rel="icon" type="image/png" href="images/conductivity.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shell.css"></head>
+<body>
+<header id="nav">
+  <a href="index.html" class="logo">
+    <img src="images/logo.png" alt="Conductivity"></a>
+<button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+<nav id="menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="services.html">Services</a>
+  <a href="Edu-Directory.html">Education Directory</a>
+  <a href="how-we-work.html">How We Work</a>
+  <a href="contact.html" class="btn red">Contact Us</a>
+</nav></header>
+<main class="jr">
+<div class="jr-hero"><h1>Career insights</h1><p>Practical reading on careers, hiring and learning.</p></div>
+<div class="jr-wrap">
+<div class="jr-chips"><button type="button" class="on" data-f="all">All articles</button><button type="button" data-f="Careers">Careers</button><button type="button" data-f="Interviews">Interviews</button><button type="button" data-f="Family guidance">Family guidance</button></div>
+<div class="jr-grid">
+<article class="jr-card reveal" data-topic="Careers"><div class="jr-pic"><img src="images/working-img.jpg" alt=""></div><div class="jr-text"><span class="jr-topic">Careers</span><h2>Writing a CV employers can read quickly</h2><p>Lead with what you can do, then show where you did it.</p>
+<button type="button" class="jr-btn" onclick="document.getElementById('post0').showModal()">Read article</button></div></article>
+<article class="jr-card reveal" data-topic="Interviews"><div class="jr-pic"><img src="images/img%203.jpg" alt=""></div><div class="jr-text"><span class="jr-topic">Interviews</span><h2>Preparing for your first interview</h2><p>A little practice makes your answers clearer.</p>
+<button type="button" class="jr-btn" onclick="document.getElementById('post1').showModal()">Read article</button></div></article>
+<article class="jr-card reveal" data-topic="Family guidance"><div class="jr-pic"><img src="images/img%204.jpg" alt=""></div><div class="jr-text"><span class="jr-topic">Family guidance</span><h2>Choosing a career path as a family</h2><p>Start with interests and strengths, then compare options.</p>
+<button type="button" class="jr-btn" onclick="document.getElementById('post2').showModal()">Read article</button></div></article>
+</div>
+<aside class="jr-ref"><p>Reference</p><a href="https://www.sanjeeda.io/" target="_blank" rel="noopener">www.sanjeeda.io</a></aside>
+</div>
+<dialog id="post0"><h3>Writing a CV employers can read quickly</h3><p>Put your strongest skills near the top. Describe each role with one result you helped achieve, and remove details that do not relate to the job.</p><form method="dialog"><button class="jr-btn">Close</button></form></dialog>
+<dialog id="post1"><h3>Preparing for your first interview</h3><p>Read the job description and pick three examples from study, work or volunteering that match it. Say them aloud before the day, and prepare one question to ask.</p><form method="dialog"><button class="jr-btn">Close</button></form></dialog>
+<dialog id="post2"><h3>Choosing a career path as a family</h3><p>List what the student enjoys and does well. Talk to people working in two or three fields, and try a short course or internship before deciding.</p><form method="dialog"><button class="jr-btn">Close</button></form></dialog>
+</main>
+<footer class="site">
+  <div class="cols">
+    <div>
+      <span class="chip"><img src="images/logo.png" onerror="this.onerror=null;this.src='images/logo.png'" alt="Conductivity"></span>
+      <p>Connecting talent. Creating opportunity.</p>
+      <div class="social">
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="index.html#solutions">Solutions</a>
+      <a href="how-we-work.html">How We Work</a>
+      <a href="Edu-Directory.html">Education Directory</a>
+          </div>
+    <div>
+      <h4>Services</h4>
+      <a href="services.html">HR Solutions</a>
+      <a href="services.html">Tech / Info</a>
+      <a href="services.html">Leadership</a>
+      <a href="services.html">EOR / PEO / ODE Training</a>
+      <a href="services.html">Training &amp; Development</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><i class="fa-solid fa-location-dot"></i> B-65, Block 2. Gulshan-e-Iqbal, Karachi, Pakistan.</p>
+      <a href="mailto:info@example.com"><i class="fa-solid fa-envelope"></i> info@example.com</a>
+      <p><i class="fa-solid fa-phone"></i> +92 21 34800809, +92 21 34832777 </p>
+      <p><i class="fa-solid fa-clock"></i> Office hours: add here</p>
+    </div>
+  </div>
+  <div class="legal">
+    <span>© <span id="year">2026</span> Conductivity. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></span>
+  </div>
+</footer>
+<div id="progress"></div><a href="#" id="top" aria-label="Back to top">↑</a>
+<script src="shell.js"></script>
+<script src="script.js"></script>
+<script>
+document.querySelectorAll('.jr-chips button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.jr-chips button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.jr-card').forEach(c => c.hidden = b.dataset.f !== 'all' && c.dataset.topic !== b.dataset.f);
+});
+</script>
+</body></html>
