@@ -6,19 +6,36 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Seamless marquee */
 if ($('track')) $('track').innerHTML = $('track').innerHTML.repeat(8);
 
-/* Sliding headline word */
+/* Written headline word: types each word letter by letter with a blinking
+   cursor, holds it, erases it, then writes the next one */
 const words = ['opportunity.', 'growth.', 'prosperity.'];
-let i = 0;
-if (!calm && $('word')) setInterval(() => {
+if (!calm && $('word')) {
+  const TYPE = 110;    // time per letter while writing (ms)
+  const ERASE = 55;    // time per letter while erasing (ms)
+  const HOLD = 1800;   // how long the finished word stays (ms)
+  const PAUSE = 350;   // empty pause before the next word (ms)
   const w = $('word');
-  w.className = 'out';
-  setTimeout(() => {
-    w.textContent = words[++i % words.length];
-    w.className = 'in';
-    w.offsetWidth;
-    w.className = '';
-  }, 400);
-}, 2800);
+  w.closest('h1').setAttribute('aria-label', 'Connecting talent. Creating opportunity, growth and prosperity.');
+
+  const cursor = document.createElement('span');
+  cursor.style.cssText = 'display:inline-block;width:.06em;height:.85em;margin-left:.06em;vertical-align:-.08em;background:currentColor';
+  w.after(cursor);
+  const blink = cursor.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'steps(2, jump-none)', iterations: Infinity });
+
+  let at = 0, len = 0, erasing = false;
+  const write = () => {
+    const word = words[at];
+    len += erasing ? -1 : 1;
+    w.textContent = word.slice(0, len) || '\u200b'; // invisible character keeps the box height
+    let wait = erasing ? ERASE : TYPE;
+    blink.play();
+    if (!erasing && len === word.length) { erasing = true; wait = HOLD; }
+    else if (erasing && len === 0) { erasing = false; at = (at + 1) % words.length; wait = PAUSE; }
+    else { blink.currentTime = 0; blink.pause(); } // solid cursor while writing
+    setTimeout(write, wait);
+  };
+  write();
+}
 
 /* 3D tilt that follows the mouse */
 function tilt(area, el, max) {
@@ -84,15 +101,67 @@ document.querySelectorAll('.shot').forEach(s => s.addEventListener('pointermove'
   s.style.setProperty('--y', `${e.clientY - r.top}px`);
 }));
 
-/* Red "current" fills the line as the visitor scrolls through the solutions */
-function current() {
-  const r = $('flow').getBoundingClientRect();
-  const p = Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height));
-  $('flow').style.setProperty('--p', `${p * 100}%`);
+/* Challenges: a card shrinks a little as the next one slides over it */
+const cases = [...document.querySelectorAll('.challenge-grid .case')];
+cases.forEach((c, n) => c.style.setProperty('--i', n));
+function stack() {
+  cases.forEach((c, n) => {
+    const next = cases[n + 1];
+    if (!next) return;
+    const gap = next.getBoundingClientRect().top - c.getBoundingClientRect().top;
+    const covered = Math.min(1, Math.max(0, 1 - gap / c.offsetHeight));
+    c.style.setProperty('--shrink', calm ? 1 : 1 - covered * .05);
+  });
 }
-if ($('flow')) {
-  addEventListener('scroll', current, { passive: true });
-  current();
+if (cases.length) {
+  addEventListener('scroll', stack, { passive: true });
+  addEventListener('resize', stack);
+  stack();
+}
+
+/* The Role of Conductivity: scrolling sends current from the centre to each
+   group, one after another, and lights up the matching card */
+if ($('roleFlow')) {
+  const box = $('roleFlow');
+  const cards = [...box.querySelectorAll('.rl-card')];
+  const nodes = [...box.querySelectorAll('.rl-node')];
+  const wires = [...box.querySelectorAll('.rl-wire')];
+  const update = () => {
+    let on = -1, sum = 0;
+    cards.forEach((c, n) => {
+      // 0 when the card enters the lower part of the screen, 1 when it is in reading position
+      const t = Math.min(1, Math.max(0, (innerHeight * .92 - c.getBoundingClientRect().top) / (innerHeight * .34)));
+      wires[n].style.setProperty('--t', t);
+      wires[n].classList.toggle('lit', t === 1);
+      nodes[n].classList.toggle('lit', t === 1);
+      sum += t;
+      if (t === 1) on = n;
+    });
+    cards.forEach((c, n) => c.classList.toggle('on', n === on));
+    nodes.forEach((b, n) => {
+      b.classList.toggle('on', n === on);
+      n === on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
+    });
+    box.style.setProperty('--p', sum / cards.length);
+    if ($('roleNum').textContent !== String(on + 1)) {
+      $('roleNum').textContent = on + 1;
+      if (!calm) $('roleNum').animate([{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 350, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+
+  // Click a group in the diagram to jump to its card
+  nodes.forEach((b, n) => b.onclick = () =>
+    cards[n].scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }));
+
+  // Soft light follows the mouse inside a card
+  cards.forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    c.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }));
 }
 
 if ($('slider')) {

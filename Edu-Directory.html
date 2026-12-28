@@ -1779,7 +1779,7 @@ h1, h2, h3, h4, .hero h1, .mt-title, .card-name, .uni-card-name,
     background:
       radial-gradient(ellipse 50% 60% at 10% 0%, rgba(255, 32, 32, 0.14), transparent 60%),
       linear-gradient(160deg, #0b0b33 0%, var(--brand) 55%, #16164e 100%);
-    color: #fff; position: relative; overflow: hidden; margin-top: 200px;
+    color: #fff; position: relative; overflow: hidden;
   }
   footer::before {
     content: ''; position: absolute; inset: 0;
@@ -2109,6 +2109,73 @@ h1, h2, h3, h4, .hero h1, .mt-title, .card-name, .uni-card-name,
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="shell.css">
 <link rel="stylesheet" href="directory-theme.css">
+<style>
+  /* ============ NAVBAR: same layout as index.html ============ */
+  html header#nav, html header#nav.scrolled {
+    position: fixed; inset: 0 0 auto; z-index: 400;
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    width: auto; max-width: none; height: var(--head); margin: 0; padding: 0 4% 0 6%;
+    background: #fff; border: 0; border-bottom: 3px solid #e31b23; border-radius: 0;
+    box-shadow: 0 6px 24px #1211421a;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: normal;
+    -webkit-font-smoothing: auto;
+  }
+  /* margin-right 0: the 400px in shell.css pushes the menu off screens under about 1360px */
+  html header#nav .logo { display: flex; align-items: center; margin-right: 0; }
+  html #menu a { color: #121142; letter-spacing: normal; line-height: normal; }
+  html #menu a:hover, html #menu a.active { color: #e31b23; }
+  html #menu a.btn, html #menu a.btn:hover {
+    display: inline-block; padding: 10px 22px; border: 2px solid transparent;
+    border-radius: 40px; background: #e31b23; color: #fff; font-size: 14px; font-weight: 700;
+  }
+  html #menu a.btn:hover { transform: translateY(-3px); box-shadow: 0 14px 28px #12114233; }
+  html main#home.page { padding-top: var(--head) !important; }
+  @media (max-width: 600px) {
+    html header#nav, html header#nav.scrolled { padding: 0 5% 0 7%; }
+  }
+
+  /* ============ REVIEWS BUTTON: above "Expert Advice" ============ */
+  .guide-review { margin-bottom: 1.4rem; }
+  .guide-review .rv-cta { margin-top: 0; }
+
+  /* ============ ALL CARDS: same look, gradient border + shadow on hover ============ */
+  main#home { --hover-grey: #6b6e78; --hover-red: #e31b23; }
+
+  /* Normal state: plain white card */
+  main#home :is(.card, .uni-card, .guide-card) {
+    position: relative;
+    background: #fff !important;
+    border: 2px solid #e3e6f0 !important;
+    box-shadow: 0 2px 14px rgba(16, 16, 66, .06) !important;
+  }
+  /* "backwards" lets the school, college and university cards lift like the guide cards */
+  main#home :is(.card, .uni-card) { animation-fill-mode: backwards; }
+  main#home :is(.card, .uni-card, .guide-card.is-visible) {
+    transition: transform .35s ease, box-shadow .35s ease, opacity .7s ease;
+  }
+  main#home .card::before { display: none; }
+
+  /* Hover: border and shadow go from grey (top) to red (bottom), card stays white */
+  main#home :is(.card, .uni-card, .guide-card.is-visible):hover {
+    z-index: 2;
+    transform: translateY(-8px);
+    border-color: transparent !important;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      linear-gradient(to bottom, var(--hover-grey), var(--hover-red)) border-box !important;
+    box-shadow:
+      0 -8px 24px -4px rgba(107, 110, 120, .55),
+      0 14px 30px -4px rgba(227, 27, 35, .50) !important;
+  }
+
+  /* Guide cards: every card the same height */
+  @media (min-width: 721px) {
+    main#home .guide-grid { grid-auto-rows: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    main#home :is(.card, .uni-card, .guide-card.is-visible):hover { transform: none; }
+  }
+</style>
 </head>
 <body>
 
@@ -2126,7 +2193,6 @@ h1, h2, h3, h4, .hero h1, .mt-title, .card-name, .uni-card-name,
 <div class="hero-stat"><strong id="statAreas">+0</strong><span>Areas Covered</span></div>
 <div class="hero-stat"><strong id="statScholarship">+0</strong><span>With Aid</span></div>
     </div>
-  <a href="reviews.html" style="display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:17px 34px;border-radius:40px;background:#e31b23;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 14px 30px #e31b2355"><span aria-hidden="true">★</span> Parent &amp; Student Reviews <span aria-hidden="true">→</span></a>
 </section>
 
 <!-- ============ MAIN TABS ============ -->
@@ -2336,6 +2402,9 @@ h1, h2, h3, h4, .hero h1, .mt-title, .card-name, .uni-card-name,
 <!-- ============ GUIDE ============ -->
 <section class="guide" id="guide">
   <div class="guide-head directory-reveal">
+    <div class="guide-review">
+      <a class="rv-cta" href="reviews.html"><span class="star" aria-hidden="true">★</span> Parent &amp; Student Reviews <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
     <span class="section-eyebrow">Expert Advice</span>
     <h2>Parent &amp; Student Guide</h2>
     <p>Eight essential checks before you apply.</p>
