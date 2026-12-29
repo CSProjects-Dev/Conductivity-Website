@@ -119,33 +119,100 @@ if (cases.length) {
   stack();
 }
 
-/* The Role of Conductivity: sliding panels joined by a live wire */
-if ($('current')) {
-  const box = $('current'), track = box.querySelector('.cr-track');
-  const slides = [...track.children], tabs = [...box.querySelectorAll('.cr-line button')];
-  const play = box.querySelector('.cr-play');
-  let at = 0, paused = calm, hover = false, seen = false;
-  const mark = n => {
+/* Challenges: the card tilts and a soft red light follows the mouse */
+if (!calm) cases.forEach(c => {
+  c.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = c.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.setProperty('--ry', `${(x - .5) * 6}deg`);
+    c.style.setProperty('--rx', `${(.5 - y) * 6}deg`);
+    const t = c.querySelector('.text').getBoundingClientRect();
+    c.style.setProperty('--mx', `${e.clientX - t.left}px`);
+    c.style.setProperty('--my', `${e.clientY - t.top}px`);
+  });
+  c.addEventListener('pointerleave', () => { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
+});
+
+/* The Role of Conductivity: full background photos that wipe from one group to
+   the next. Move with the four buttons, the arrows, a swipe or the arrow keys.
+   The slides keep moving all the time; only the pause button stops them. */
+const role = document.querySelector('.rv');
+if (role) {
+  const bgs = [...role.querySelectorAll('.rv-bg')], slides = [...role.querySelectorAll('.rv-slide')];
+  const tabs = [...role.querySelectorAll('.rv-nav button')], play = role.querySelector('.rv-play');
+  const wipe = role.querySelector('.rv-wipe'), stage = role.querySelector('.rv-stage');
+  let at = 0, paused = calm, seen = false;
+  const sync = () => {
+    role.classList.toggle('hold', paused || !seen);
+    play.innerHTML = `<i class="fa-solid fa-${paused ? 'play' : 'pause'}" aria-hidden="true"></i>`;
+    play.setAttribute('aria-label', paused ? 'Play slides' : 'Pause slides');
+  };
+  const shut = { 1: 'polygon(120% 0,120% 0,120% 100%,100% 100%)', '-1': 'polygon(-20% 0,0% 0,-20% 100%,-20% 100%)' };
+  const full = { 1: 'polygon(0% 0,120% 0,120% 100%,-20% 100%)', '-1': 'polygon(-20% 0,120% 0,100% 100%,-20% 100%)' };
+  const go = (n, dir = 1) => {
+    n = (n + tabs.length) % tabs.length;
+    if (n === at) return;
+    bgs.forEach((b, k) => { b.classList.toggle('was', k === at); b.classList.toggle('on', k === n); });
+    slides.forEach((s, k) => { s.classList.toggle('was', k === at); s.classList.toggle('on', k === n); });
+    tabs.forEach((t, k) => { t.classList.toggle('on', k === n); t.setAttribute('aria-pressed', k === n); });
+    role.style.setProperty('--dir', dir);
+    if (!calm) {
+      const move = [{ clipPath: shut[dir] }, { clipPath: full[dir] }], easing = 'cubic-bezier(.7,0,.15,1)';
+      wipe.animate(move, { duration: 900, easing, fill: 'backwards' }); // red edge runs just ahead of the photo
+      bgs[n].animate(move, { duration: 900, delay: 55, easing, fill: 'backwards' });
+    }
     at = n;
-    box.style.setProperty('--p', n / (slides.length - 1));
-    tabs.forEach((t, k) => { t.classList.toggle('on', k === n); t.classList.toggle('lit', k <= n); t.setAttribute('aria-pressed', k === n); });
-    slides.forEach((p, k) => p.classList.toggle('on', k === n));
   };
-  const go = n => {
-    n = (n + slides.length) % slides.length;
-    track.scrollTo({ left: n * track.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+  tabs.forEach((t, k) => {
+    t.onclick = () => go(k, k < at ? -1 : 1);
+    t.querySelector('.rv-time').addEventListener('animationend', () => go(at + 1));
+  });
+  role.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(at + +b.dataset.go, +b.dataset.go));
+  play.onclick = () => { paused = !paused; sync(); };
+  role.querySelector('.rv-nav').onkeydown = e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); go(at + d, d); tabs[at].focus(); }
   };
-  const label = () => { play.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;'; play.setAttribute('aria-label', paused ? 'Play slides' : 'Pause slides'); };
-  track.addEventListener('scroll', () => { const n = Math.round(track.scrollLeft / track.clientWidth); if (n !== at) mark(n); }, { passive: true });
-  tabs.forEach((t, k) => t.onclick = () => { paused = true; label(); go(k); });
-  box.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { paused = true; label(); go(at + +b.dataset.go); });
-  play.onclick = () => { paused = !paused; label(); };
-  box.onpointerenter = () => hover = true;
-  box.onpointerleave = () => hover = false;
-  addEventListener('resize', () => track.scrollTo({ left: at * track.clientWidth }));
-  new IntersectionObserver(e => seen = e[0].isIntersecting, { threshold: .4 }).observe(box);
-  setInterval(() => { if (!paused && !hover && seen && !box.contains(document.activeElement)) go(at + 1); }, 4500);
-  mark(0); label();
+  // swipe on phones
+  let sx = 0, sy = 0;
+  role.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  role.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  }, { passive: true });
+  // the photo shifts slightly with the mouse for depth
+  if (!calm) role.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = role.getBoundingClientRect();
+    stage.style.translate = `${(.5 - (e.clientX - r.left) / r.width) * 26}px ${(.5 - (e.clientY - r.top) / r.height) * 18}px`;
+  });
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting;
+    if (seen) role.classList.add('in');
+    sync();
+  }, { threshold: .3 }).observe(role);
+  sync();
+}
+
+/* Regions Served: the map and the tiles light up one region after another */
+const rgMap = document.querySelector('.rg-map');
+if (rgMap) {
+  const EVERY = 3000; // how long each region stays lit (ms)
+  const tiles = [...document.querySelectorAll('.regions figure')];
+  const pins = [...rgMap.querySelectorAll('b:not(.hq)')], lines = [...rgMap.querySelectorAll('.rg-go path')];
+  let at = -1, timer;
+  const light = n => {
+    at = n % tiles.length;
+    [tiles, pins, lines].forEach(set => set.forEach((e, k) => e.classList.toggle('on', k === at)));
+  };
+  const run = () => { clearInterval(timer); if (!calm) timer = setInterval(() => light(at + 1), EVERY); };
+  tiles.forEach((t, k) => t.addEventListener('pointerenter', () => { light(k); run(); }));
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return clearInterval(timer);
+    if (at < 0) light(0);
+    run();
+  }, { threshold: .3 }).observe(rgMap);
 }
 
 if ($('slider')) {

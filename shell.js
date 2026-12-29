@@ -17,20 +17,21 @@
   `;
   document.head.appendChild(style);
 
-  // Blog dropdown under About Us (added on every page that loads this file)
+  // Blogs and Team dropdown under About Us (added on every page that loads this file)
   const about = document.querySelector('#menu a[href="about.html"]');
   if (about) {
     const dd = document.createElement('div');
     dd.className = 'dd';
     about.before(dd);
-    dd.innerHTML = '<button type="button" aria-label="Show About Us menu" aria-expanded="false"><span class="dd-arrow"></span></button><div class="dd-list"><a href="blog.html"><span>Blogs</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></div>';
+    dd.innerHTML = '<button type="button" aria-label="Show About Us menu" aria-expanded="false"><span class="dd-arrow"></span></button><div class="dd-list"><a href="blog.html"><span>Blogs</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a><a href="team.html"><span>Team</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></div>';
     dd.prepend(about);
     const btn = dd.querySelector('button');
     const set = open => { dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
     btn.onclick = () => set(!dd.classList.contains('open'));
     addEventListener('click', e => { if (!dd.contains(e.target)) set(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
-    if (location.pathname.endsWith('blog.html')) { about.classList.add('active'); dd.querySelector('.dd-list a[href="blog.html"]').classList.add('active'); }
+    const here = [...dd.querySelectorAll('.dd-list a')].find(a => location.pathname.endsWith(a.getAttribute('href')));
+    if (here) { about.classList.add('active'); here.classList.add('active'); }
   }
 
   // Large faded brand name with moving waves at the bottom of the footer

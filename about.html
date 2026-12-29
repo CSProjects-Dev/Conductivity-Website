@@ -2,27 +2,178 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Us - Conductivity Career & HR Solutions</title>
  <link rel="icon" type="image/png" href="images/conductivity.png">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shell.css"></head>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shell.css">
+<style>
+/* ===== About page (shares fonts and buttons with the blog page, and the slider with the home page) ===== */
+.ab h2{font-size:clamp(32px,4vw,54px);line-height:1.1}
+
+/* header: the original banner, with its original fonts */
+.ab .page-banner{--serif:'Playfair Display',Georgia,serif;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.ab .page-banner h1{letter-spacing:-.01em!important;text-wrap:wrap}
+
+/* the two story cards */
+.ab-story{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;width:min(1080px,calc((100% - 32px)*.9));margin:36px auto 0}
+.ab-card{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:46px 1fr;align-items:center;gap:12px 14px;padding:24px 26px;border-radius:20px;background:#fff;box-shadow:0 26px 60px #1211422e}
+.ab-card+.ab-card{color:#fff;background:var(--red)}
+.ab-card.reveal{transform:translateX(-90px)}
+.ab-card+.ab-card.reveal{transform:translateX(90px)}
+.ab-card.reveal.show{transform:none;transition:opacity .7s .15s,transform .9s .15s cubic-bezier(.2,.8,.2,1),translate .4s cubic-bezier(.3,1.5,.5,1),box-shadow .4s,color .3s .1s}
+.ab-card::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--navy);transform:translateY(101%);transition:transform .5s cubic-bezier(.65,0,.15,1)}
+.ab-card:hover{translate:0 -10px;color:#fff;box-shadow:0 34px 64px #12114247}
+.ab-card:hover::before{transform:none}
+.ab-card>i{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:var(--navy);color:#fff;font-size:18px;transition:background .35s,color .35s,rotate .45s}
+.ab-card+.ab-card>i{background:#fff;color:var(--red)}
+.ab-card:hover>i{background:var(--red)!important;color:#fff!important;rotate:-8deg}
+.ab-card h2{font-size:24px}
+.ab-card p{grid-column:1/-1;font-size:16px;line-height:1.6}
+
+/* numbers */
+.ab-nums{display:grid;grid-template-columns:repeat(3,1fr);max-width:1176px;margin:40px auto 0;padding:0 32px;text-align:center}
+.ab-nums div+div{border-left:1px solid #12114226}
+.ab-nums b{display:block;font:800 clamp(34px,3.6vw,50px)/1.1 'Outfit',var(--sans);color:var(--navy)}
+.ab-nums span{font-size:17px;color:#42445b}
+
+/* journey: the home page slider, one year at a time */
+.ab-way{padding:52px 0 0}
+.ab-way>h2{margin-bottom:24px;text-align:center}
+.ab .rv{min-height:430px;padding:30px max(5%,calc(50% - 556px)) 24px;gap:20px}
+.ab .rv-slide{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.ab .ab-year{display:flex;margin:0;font-family:var(--serif)!important;font-size:clamp(96px,11vw,160px);line-height:.95;letter-spacing:-.06em!important}
+.ab .rv.in .rv-slide.on .ab-year{opacity:1;translate:none;transition:none}
+.ab-year span{overflow:hidden;padding:0 .03em .04em}
+.ab-year b{display:block;translate:0 105%}
+.rv.in .on>.rv-text .ab-year b{translate:0 0;transition:translate .8s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--n)*.09s + .4s)}
+.ab .rv-list{gap:9px}
+.ab .rv-list li{font-size:16px;padding:12px 16px}
+.ab .rv-list li::before{display:none}
+.ab .rv-list i{flex:0 0 38px;height:38px;display:grid;place-items:center;border-radius:11px;background:var(--red);font-size:15px;transition:background .35s,color .35s,rotate .45s}
+.ab .rv-list li:hover i{background:#fff;color:var(--red);rotate:-8deg}
+.ab-bar{display:flex;align-items:center;gap:18px}
+.ab .rv-nav{flex:1;grid-template-columns:repeat(7,1fr);gap:8px}
+.ab .rv-nav button{justify-content:center;padding:11px 6px;border-radius:13px;font-size:16px;font-weight:800}
+.ab .rv-nav button:hover{transform:translateY(-4px)}
+.ab .rv-ctrl{order:1;gap:8px}
+.ab .rv-ctrl button{width:42px;height:42px;font-size:14px}
+.ab .rv-time{height:4px}
+
+/* aim: the words fill with colour while scrolling */
+.ab-aim{position:relative;isolation:isolate;overflow:hidden;margin:32px 16px 56px;padding:84px max(6%,calc(50% - 560px));border-radius:26px;text-align:center;background:linear-gradient(120deg,#f6f7fd,#dfe4f6)}
+.ab-aim::before{content:"";position:absolute;z-index:-1;inset:-40px;background:radial-gradient(#9aa3cf 2px,transparent 2.5px) 0 0/20px 20px;-webkit-mask:linear-gradient(90deg,#000,transparent 28% 72%,#000);mask:linear-gradient(90deg,#000,transparent 28% 72%,#000);opacity:.55;animation:bpDots 6s linear infinite}
+.ab-aim blockquote{font:800 clamp(26px,3.5vw,48px)/1.24 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.ab-aim blockquote span{opacity:.2;transition:opacity .4s}
+.ab-aim blockquote span.lit{opacity:1}
+.ab-aim em{font-style:normal;color:var(--red)}
+.ab-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:40px}
+.ab-acts .bp-btn{padding:18px 34px;font-size:16px;background-image:linear-gradient(110deg,var(--red) 0 50%,var(--navy) 50% 100%)}
+.ab-acts .bp-btn+.bp-btn{background-image:linear-gradient(110deg,var(--navy) 0 50%,var(--red) 50% 100%)}
+.ab-acts .bp-btn:is(:hover,:focus-visible){color:#fff}
+
+@media(max-width:900px){
+  .ab .rv{min-height:0}
+  .ab .rv-slide{grid-template-columns:minmax(0,1fr);gap:18px}
+  .ab .rv{padding:26px 5% 20px}
+  .ab .rv-slides{min-height:300px}
+  .ab-bar{flex-direction:column;align-items:stretch;gap:14px}
+  .ab .rv-ctrl{order:-1;justify-content:flex-end}
+  .ab .rv-nav{flex:none}
+  .ab .ab-year{font-size:clamp(84px,24vw,140px)}
+  .ab .rv-list li{padding:11px 14px;font-size:15px}
+  .ab .rv-nav{grid-template-columns:repeat(4,1fr);gap:8px}
+  .ab .rv-nav button{padding:11px 6px;font-size:15px}
+}
+@media(max-width:700px){
+  .ab-story{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px}
+  .ab-card{padding:20px}.ab-card h2{font-size:22px}
+  .ab-nums{margin-top:40px;padding:0 14px}.ab-nums span{display:block;padding:0 4px;font-size:14px;line-height:1.35}
+  .ab-way{padding-top:52px}
+  .ab-aim{margin:16px 12px 36px;padding:56px 22px}
+}
+@media(prefers-reduced-motion:reduce){.ab-year b{translate:none}.ab-aim blockquote span{opacity:1}}
+</style>
+</head>
 <body>
 <header id="nav"><a href="index.html" class="logo"><img src="images/logo.png" alt="Conductivity"></a>
 <button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
 <nav id="menu"><a href="index.html">Home</a><a href="about.html" class=active aria-current=page>About Us</a><a href="services.html">Services</a><a href="Edu-Directory.html">Education Directory</a><a href="how-we-work.html">How We Work</a><a href="contact.html" class="btn red">Contact Us</a></nav></header>
-<main id="home" class="page">
-
+<main class="bp ab">
 <div class="page-banner" style="--img:url(images/aboutus.jpg)"><h1>About Us</h1><p>Our journey since 2014</p></div>
-<section id="about" class="story2">
-  <h2 class="reveal">Our <em>Story</em></h2>
-  <div class="intro2">
-    <article class="reveal"><span>How it began</span><p>In 2014, feeling an urge to showcase Pakistan’s talent and with the aim to God-father the developing talent via career development initiatives, CEO Mirza Faizan Baig established this company with only an idea in head and nothing in hands in terms of resources.</p></article>
-    <article class="reveal"><span>Where we are today</span><p>Today Conductivity has evolved into a private limited company with presence in various areas of Pakistan, Middle East and Europe via partner companies, and multiple offices in Karachi, Pakistan.</p></article>
-  </div>
-  <ol class="tl"><li class="reveal"><div><i class="fa-solid fa-lightbulb"></i><b>2014</b><p>Conductivity conceived as a career development company</p></div></li><li class="reveal"><div><i class="fa-solid fa-globe"></i><b>2016</b><p>Got 1st international mobility assignment</p></div></li><li class="reveal"><div><i class="fa-solid fa-laptop"></i><b>2017</b><p>Bought 1st laptop</p></div></li><li class="reveal"><div><i class="fa-solid fa-file-signature"></i><b>2017</b><p>Registered as a partnership</p></div></li><li class="reveal"><div><i class="fa-solid fa-house-laptop"></i><b>2018</b><p>Started working from a home office</p></div></li><li class="reveal"><div><i class="fa-solid fa-headset"></i><b>2019</b><p>Got first client for back office in Covid from KSA</p></div></li><li class="reveal"><div><i class="fa-solid fa-handshake"></i><b>2019</b><p>RC CPAs USA started working with us</p></div></li><li class="reveal"><div><i class="fa-solid fa-building"></i><b>2019</b><p>Shifted to a new office</p></div></li><li class="reveal"><div><i class="fa-solid fa-chart-line"></i><b>2024</b><p>Made progress in the new office</p></div></li><li class="reveal"><div><i class="fa-solid fa-city"></i><b>2025</b><p>Opened multiple offices</p></div></li></ol>
-  <blockquote class="reveal">Our aim is to develop talent maturity in Pakistan and help the world access, prepare, and sustain top-tier talent through <em>readiness programs and pipeline solutions.</em></blockquote>
+
+<section class="ab-story">
+  <article class="ab-card reveal"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><h2>How it began</h2>
+    <p>In 2014, CEO Mirza Faizan Baig felt an urge to showcase Pakistan’s talent and to guide developing talent through career development initiatives. He established this company with only an idea in his head and no resources in hand.</p></article>
+  <article class="ab-card reveal"><i class="fa-solid fa-earth-asia" aria-hidden="true"></i><h2>Where we are today</h2>
+    <p>Today Conductivity has evolved into a private limited company with presence in various areas of Pakistan, the Middle East and Europe via partner companies, and multiple offices in Karachi, Pakistan.</p></article>
 </section>
 
+<section class="ab-nums">
+  <div><b data-n="12">+0</b><span>Years of work</span></div><div><b data-n="27">+0</b><span>Client brands</span></div><div><b data-n="6">+0</b><span>Regions served</span></div>
+</section>
 
+<section class="ab-way">
+  <h2 class="reveal">Our <em>Journey</em></h2>
+  <!-- A photo for a year: save it as images/journey/2014.jpg, 2016.jpg ... and it shows by itself -->
+  <div class="rv">
+  <div class="rv-stage" aria-hidden="true">
+    <div class="rv-bg on" style="--img:url('images/journey/2014.jpg') center/cover,url('images/img%201.jpg')"></div>
+    <div class="rv-bg" style="--img:url('images/journey/2016.jpg') center/cover,url('images/img%203.jpg')"></div>
+    <div class="rv-bg" style="--img:url('images/journey/2017.jpg') center/cover,url('images/working-img.jpg')"></div>
+    <div class="rv-bg" style="--img:url('images/journey/2018.jpg') center/cover,url('images/img%204.jpg')"></div>
+    <div class="rv-bg" style="--img:url('images/journey/2019.jpg') center/cover,url('images/industry.jpg')"></div>
+    <div class="rv-bg" style="--img:url('images/journey/2024.jpg') center/cover,url('images/aboutus.jpg')"></div>
+    <div class="rv-bg" style="--img:url('images/journey/2025.jpg') center/cover,url('images/government.jpg')"></div>
+    <div class="rv-wipe"></div>
+  </div>
+  <div class="rv-slides">
+    <article class="rv-slide on">
+      <div class="rv-text"><h3 class="ab-year" aria-label="2014"><span aria-hidden="true"><b style="--n:0">2</b></span><span aria-hidden="true"><b style="--n:1">0</b></span><span aria-hidden="true"><b style="--n:2">1</b></span><span aria-hidden="true"><b style="--n:3">4</b></span></h3></div>
+      <ul class="rv-list"><li><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>Conductivity conceived as a career development company</li></ul>
+    </article>
+    <article class="rv-slide">
+      <div class="rv-text"><h3 class="ab-year" aria-label="2016"><span aria-hidden="true"><b style="--n:0">2</b></span><span aria-hidden="true"><b style="--n:1">0</b></span><span aria-hidden="true"><b style="--n:2">1</b></span><span aria-hidden="true"><b style="--n:3">6</b></span></h3></div>
+      <ul class="rv-list"><li><i class="fa-solid fa-globe" aria-hidden="true"></i>Got 1st international mobility assignment</li></ul>
+    </article>
+    <article class="rv-slide">
+      <div class="rv-text"><h3 class="ab-year" aria-label="2017"><span aria-hidden="true"><b style="--n:0">2</b></span><span aria-hidden="true"><b style="--n:1">0</b></span><span aria-hidden="true"><b style="--n:2">1</b></span><span aria-hidden="true"><b style="--n:3">7</b></span></h3></div>
+      <ul class="rv-list"><li><i class="fa-solid fa-laptop" aria-hidden="true"></i>Bought 1st laptop</li><li><i class="fa-solid fa-file-signature" aria-hidden="true"></i>Registered as a partnership</li></ul>
+    </article>
+    <article class="rv-slide">
+      <div class="rv-text"><h3 class="ab-year" aria-label="2018"><span aria-hidden="true"><b style="--n:0">2</b></span><span aria-hidden="true"><b style="--n:1">0</b></span><span aria-hidden="true"><b style="--n:2">1</b></span><span aria-hidden="true"><b style="--n:3">8</b></span></h3></div>
+      <ul class="rv-list"><li><i class="fa-solid fa-house-laptop" aria-hidden="true"></i>Started working from a home office</li></ul>
+    </article>
+    <article class="rv-slide">
+      <div class="rv-text"><h3 class="ab-year" aria-label="2019"><span aria-hidden="true"><b style="--n:0">2</b></span><span aria-hidden="true"><b style="--n:1">0</b></span><span aria-hidden="true"><b style="--n:2">1</b></span><span aria-hidden="true"><b style="--n:3">9</b></span></h3></div>
+      <ul class="rv-list"><li><i class="fa-solid fa-headset" aria-hidden="true"></i>Got first client for back office in Covid from KSA</li><li><i class="fa-solid fa-handshake" aria-hidden="true"></i>RC CPAs USA started working with us</li><li><i class="fa-solid fa-building" aria-hidden="true"></i>Shifted to a new office</li></ul>
+    </article>
+    <article class="rv-slide">
+      <div class="rv-text"><h3 class="ab-year" aria-label="2024"><span aria-hidden="true"><b style="--n:0">2</b></span><span aria-hidden="true"><b style="--n:1">0</b></span><span aria-hidden="true"><b style="--n:2">2</b></span><span aria-hidden="true"><b style="--n:3">4</b></span></h3></div>
+      <ul class="rv-list"><li><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Made progress in the new office</li></ul>
+    </article>
+    <article class="rv-slide">
+      <div class="rv-text"><h3 class="ab-year" aria-label="2025"><span aria-hidden="true"><b style="--n:0">2</b></span><span aria-hidden="true"><b style="--n:1">0</b></span><span aria-hidden="true"><b style="--n:2">2</b></span><span aria-hidden="true"><b style="--n:3">5</b></span></h3></div>
+      <ul class="rv-list"><li><i class="fa-solid fa-city" aria-hidden="true"></i>Opened multiple offices</li></ul>
+    </article>
+  </div>
+  <div class="ab-bar">
+  <div class="rv-ctrl"><button type="button" data-go="-1" aria-label="Previous year"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><button type="button" class="rv-play" aria-label="Pause slides"><i class="fa-solid fa-pause" aria-hidden="true"></i></button><button type="button" data-go="1" aria-label="Next year"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+  <div class="rv-nav" role="group" aria-label="Choose a year">
+    <button type="button" class="on" aria-pressed="true">2014<b class="rv-time" aria-hidden="true"></b></button>
+    <button type="button" class="" aria-pressed="false">2016<b class="rv-time" aria-hidden="true"></b></button>
+    <button type="button" class="" aria-pressed="false">2017<b class="rv-time" aria-hidden="true"></b></button>
+    <button type="button" class="" aria-pressed="false">2018<b class="rv-time" aria-hidden="true"></b></button>
+    <button type="button" class="" aria-pressed="false">2019<b class="rv-time" aria-hidden="true"></b></button>
+    <button type="button" class="" aria-pressed="false">2024<b class="rv-time" aria-hidden="true"></b></button>
+    <button type="button" class="" aria-pressed="false">2025<b class="rv-time" aria-hidden="true"></b></button>
+  </div>
+  </div>
+  </div>
+</section>
+
+<section class="ab-aim">
+  <blockquote>Our aim is to develop talent maturity in Pakistan and help the world access, prepare, and sustain top-tier talent through <em>readiness programs and pipeline solutions.</em></blockquote>
+  <div class="ab-acts"><a href="team.html" class="bp-btn">Meet our team <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="contact.html" class="bp-btn">Work with us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+</section>
 </main>
 <footer class="site">
   <div class="cols">
@@ -38,6 +189,7 @@
     </div>
     <div>
       <h4>Company</h4>
+      <a href="index.html">Home</a>
       <a href="about.html">About Us</a>
       <a href="index.html#solutions">Solutions</a>
       <a href="how-we-work.html">How We Work</a>
@@ -67,4 +219,30 @@
 <div id="progress"></div><a href="#" id="top" aria-label="Back to top">↑</a>
 <script src="shell.js"></script>
 <script src="script.js"></script>
-</body></html>
+<script>
+(() => {
+  // Aim: split the sentence into words, then colour them one by one while scrolling
+  const box = document.querySelector('.ab-aim blockquote'), words = [];
+  const split = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 1) return split(n);
+    const bits = n.textContent.split(/(\s+)/).filter(Boolean).map(t => {
+      if (!t.trim()) return document.createTextNode(' ');
+      const s = document.createElement('span');
+      s.textContent = t;
+      words.push(s);
+      return s;
+    });
+    n.replaceWith(...bits);
+  });
+  split(box);
+  const fill = () => {
+    const r = box.getBoundingClientRect(), p = (innerHeight * .88 - r.top) / (innerHeight * .4 + r.height * .5);
+    words.forEach((w, k) => w.classList.toggle('lit', p * words.length > k));
+  };
+  addEventListener('scroll', fill, { passive: true });
+  addEventListener('resize', fill);
+  fill();
+})();
+</script>
+</body>
+</html>

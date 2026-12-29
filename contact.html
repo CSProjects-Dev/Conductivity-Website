@@ -17,9 +17,19 @@
 <div class="meter"><span id="meterText">0% complete</span><div><i id="meterBar"></i></div></div>
 <h3><b>1</b> About you</h3><div class="two"><label class="fl"><i class="fa-solid fa-user"></i><input type="text" name="name" placeholder=" " required autocomplete="name"><span>Full name <em>*</em></span></label><label class="fl"><i class="fa-solid fa-envelope"></i><input type="email" name="email" placeholder=" " required ><span>Email address <em>*</em></span></label><label class="fl"><i class="fa-solid fa-phone"></i><input type="tel" name="phone" placeholder=" " required pattern="[0-9+() -]{7,20}"><span>Phone number <em>*</em></span></label><label class="fl"><i class="fa-solid fa-building"></i><input type="text" name="org" placeholder=" "  ><span>Organization</span></label></div>
 <label class="sel">I am a <em>*</em><select name="type" required><option value="">Please select</option><option>Job seeker</option><option>Employer</option><option>Government body</option><option>Academic institution</option><option>Parent / family</option></select></label>
+ <label class="sel">Gender <em>*</em>
+    <select name="gender" required>
+      <option value="">Please select</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+      <option value="Prefer not to say">Prefer not to say</option>
+    </select>
+  </label>
 <h3><b>2</b> Service of interest <em>*</em></h3><div class="chips2"><label class="chip2"><input type="radio" name="service" value="HR Solutions" required><span>HR Solutions</span></label><label class="chip2"><input type="radio" name="service" value="Tech / Info" required><span>Tech / Info</span></label><label class="chip2"><input type="radio" name="service" value="Leadership" required><span>Leadership</span></label><label class="chip2"><input type="radio" name="service" value="EOR / PEO / ODE Training" required><span>EOR / PEO / ODE Training</span></label><label class="chip2"><input type="radio" name="service" value="Training &amp; Development" required><span>Training &amp; Development</span></label><label class="chip2"><input type="radio" name="service" value="Talent Grid" required><span>Talent Grid</span></label><label class="chip2"><input type="radio" name="service" value="Partnership" required><span>Partnership</span></label></div>
 <h3><b>3</b> Your message</h3><label class="fl"><i class="fa-solid fa-pen"></i><input type="text" name="subject" placeholder=" " required ><span>Subject <em>*</em></span></label>
 <label class="fl area"><textarea name="message" rows="5" minlength="10" maxlength="1000" placeholder=" " required></textarea><span>Message <em>*</em></span><small id="count">0 / 1000</small></label>
+ 
 <label class="agree"><input type="checkbox" name="consent" value="yes" required> I agree to be contacted about this enquiry <em>*</em></label>
 <button class="btn red">Send message <i class="fa-solid fa-paper-plane"></i></button>
 <p id="formNote" role="status">Fields marked * are required.</p></form></section>
@@ -38,6 +48,7 @@
     </div>
     <div>
       <h4>Company</h4>
+      <a href="index.html">Home</a>
       <a href="about.html">About Us</a>
       <a href="index.html#solutions">Solutions</a>
       <a href="how-we-work.html">How We Work</a>
