@@ -15,7 +15,7 @@
     if (num && !calm) num.animate([{ transform: 'scaleY(.3)', opacity: 0 }, { transform: 'scaleY(1.9)', opacity: 1 }],
       { duration: 1000, easing: 'cubic-bezier(.2,.8,.2,1)' });
   }), { threshold: .2 });
-  $$('.rv').forEach(el => io.observe(el));
+  $$('.hwfx').forEach(el => io.observe(el));
 
   /* Recruitment cycle: edit the step texts here */
   const STEPS = [
