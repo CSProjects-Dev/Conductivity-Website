@@ -119,23 +119,53 @@ if (cases.length) {
   stack();
 }
 
-/* Challenges: the card tilts and a soft red light follows the mouse */
-if (!calm) cases.forEach(c => {
-  c.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    const r = c.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    c.style.setProperty('--ry', `${(x - .5) * 6}deg`);
-    c.style.setProperty('--rx', `${(.5 - y) * 6}deg`);
-    const t = c.querySelector('.text').getBoundingClientRect();
-    c.style.setProperty('--mx', `${e.clientX - t.left}px`);
-    c.style.setProperty('--my', `${e.clientY - t.top}px`);
-  });
-  c.addEventListener('pointerleave', () => { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
-});
+/* The Role of Conductivity: scrolling sends current from the centre to each
+   group, one after another, and lights up the matching card */
+if ($('roleFlow')) {
+  const box = $('roleFlow');
+  const cards = [...box.querySelectorAll('.rl-card')];
+  const nodes = [...box.querySelectorAll('.rl-node')];
+  const wires = [...box.querySelectorAll('.rl-wire')];
+  const update = () => {
+    let on = -1, sum = 0;
+    cards.forEach((c, n) => {
+      // 0 when the card enters the lower part of the screen, 1 when it is in reading position
+      const t = Math.min(1, Math.max(0, (innerHeight * .92 - c.getBoundingClientRect().top) / (innerHeight * .34)));
+      wires[n].style.setProperty('--t', t);
+      wires[n].classList.toggle('lit', t === 1);
+      nodes[n].classList.toggle('lit', t === 1);
+      sum += t;
+      if (t === 1) on = n;
+    });
+    cards.forEach((c, n) => c.classList.toggle('on', n === on));
+    nodes.forEach((b, n) => {
+      b.classList.toggle('on', n === on);
+      n === on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
+    });
+    box.style.setProperty('--p', sum / cards.length);
+    if ($('roleNum').textContent !== String(on + 1)) {
+      $('roleNum').textContent = on + 1;
+      if (!calm) $('roleNum').animate([{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 350, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
 
-/* The Role of Conductivity: full background photos that wipe from one group to
-   the next. Move with the four buttons, the arrows, a swipe or the arrow keys.
+  // Click a group in the diagram to jump to its card
+  nodes.forEach((b, n) => b.onclick = () =>
+    cards[n].scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }));
+
+  // Soft light follows the mouse inside a card
+  cards.forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    c.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }));
+}
+
+/* Photo slider (About Us page): full background photos that wipe from one to
+   the next. Move with the buttons, the arrows, a swipe or the arrow keys.
    The slides keep moving all the time; only the pause button stops them. */
 const role = document.querySelector('.rv');
 if (role) {
