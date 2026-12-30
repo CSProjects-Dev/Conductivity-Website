@@ -41,6 +41,35 @@
     foot.insertAdjacentHTML('beforeend', `<div class="ft-mark" aria-hidden="true"><svg class="ft-word" viewBox="0 0 1200 235" preserveAspectRatio="xMidYMax meet"><text x="0" y="175" font-size="220" textLength="1200" lengthAdjust="spacingAndGlyphs">Conductivity</text></svg>${wave}${wave}</div>`);
   }
 
+  const cardSelector = [
+    '.card', '.uni-card', '.guide-card', '.filter-panel', '.case', '.flip',
+    '.main-tab', '.dir-intro .hero-stat', '.highlight', '.hm-cards > a',
+    '.hx-stack > a', '.intro2 > article', '.rl-card', '.logo-card',
+    '.regions figure',
+    '.stage', '.panel', '.glass', '.stair', '.profile', '.partner',
+    '.grid-panel', '.ab-card', '.tm-boss', '.tm-card', '.tm-end', '.bp-card',
+    '.bp-tools > a', '.sum', '.write', '.list > article', '.cr-box', '.cr-slide',
+    '.over > a', '.tools6 > li', '.assess > .card', '.tg-card', '.cx aside',
+    '.cx form', '.contact #cform'
+  ].join(',');
+  const addCardLines = root => {
+    if (root.nodeType === 1 && root.matches(cardSelector)) addCardLine(root);
+    if (root.querySelectorAll) root.querySelectorAll(cardSelector).forEach(addCardLine);
+  };
+  const addCardLine = card => {
+    if (card.closest('.work2') && card.matches('.card,.panel')) return;
+    if ([...card.children].some(child => child.classList.contains('card-red-line'))) return;
+    if (getComputedStyle(card).position === 'static') card.classList.add('card-line-host');
+    const line = document.createElement('span');
+    line.className = 'card-red-line';
+    line.setAttribute('aria-hidden', 'true');
+    card.append(line);
+  };
+  addCardLines(document);
+  new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(node => {
+    if (node.nodeType === 1) addCardLines(node);
+  }))).observe(document.body, { childList: true, subtree: true });
+
   el('burger').onclick = () => el('burger').setAttribute('aria-expanded', el('menu').classList.toggle('open'));
 
   function onScroll() {

@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&display=swap');
 /* Shared header, footer and headings for every page */
-:root{--navy:#121142;--red:#e31b23;--head:98px;--serif:'Playfair Display',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif}
+:root{--navy:#121142;--red:#e31b23;--head:98px;--serif:'Playfair Display',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--brand-font:'Playfair Display',Georgia,serif}
 html{overflow-x:clip;scroll-padding-top:var(--head)}
 body{font-family:var(--sans)!important}
 header#nav .logo {
@@ -262,7 +262,7 @@ footer.site{position:relative;overflow:hidden}
 footer.site .legal{position:relative;z-index:1}
 .ft-mark{position:relative;margin:8px -6% -14px;height:clamp(90px,19vw,250px);pointer-events:none}
 .ft-mark svg{position:absolute;bottom:0;left:0;display:block}
-.ft-word{width:100%;height:100%;padding:0 3%;fill:#fff;opacity:.09;font-family:var(--serif);font-weight:800}
+.ft-word{width:100%;height:100%;padding:0 3%;fill:#fff;opacity:.09;font-family:var(--brand-font);font-weight:800}
 .ft-wave{width:200%;height:55%;fill:#ffffff0d;animation:wave 14s linear infinite}
 .ft-wave+.ft-wave{height:40%;animation-duration:9s;animation-direction:reverse}
 @keyframes wave{to{transform:translateX(-50%)}}
@@ -274,7 +274,7 @@ footer.site .legal{margin-top:14px}
 .ft-mark{height:clamp(48px,7vw,96px);margin:2px -6% 0}
 
 /* Footer: aligned and compact */
-footer.site{padding:26px 5% 0;border-top-width:3px;font-size:13px;line-height:1.5}
+footer.site{padding:26px 5% 0;border-top-width:3px;border-top-color:transparent;font-size:13px;line-height:1.5}
 footer.site .cols,footer.site .legal{max-width:1180px;margin-inline:auto}
 footer.site .cols{display:grid;grid-template-columns:1.3fr .9fr 1.1fr 1.5fr;gap:24px;align-items:start}
 footer.site .cols>div{min-width:0}
@@ -293,6 +293,11 @@ footer.site .legal{margin-top:16px;padding:10px 0;font-size:12px}
 .ft-mark{height:clamp(56px,8.5vw,115px)}
 .ft-wave{height:clamp(17px,2.5vw,33px)}
 .ft-wave+.ft-wave{height:clamp(12px,1.8vw,24px)}
+footer.site{background-image:linear-gradient(90deg,transparent 35%,#ffd9db 50%,transparent 65%),linear-gradient(var(--red),var(--red));background-origin:border-box;background-clip:border-box;background-repeat:no-repeat;background-size:250% 3px,100% 3px;background-position:100% 0,0 0;animation:siteFooterLight 2.8s linear infinite}
+footer.site .legal::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 35%,#ffd9db 50%,transparent 65%) 100% 0/250% 100%,var(--red);animation:siteFooterLight 2.8s linear infinite;pointer-events:none}
+footer.site .legal{border-top-color:transparent}
+@keyframes siteFooterLight{to{background-position:-67% 0,0 0}}
+@media(prefers-reduced-motion:reduce){footer.site,footer.site .legal::before{animation:none}}
 @media(max-width:900px){footer.site .cols{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){
   footer.site .cols{grid-template-columns:1fr 1fr;gap:18px 16px}
@@ -358,3 +363,21 @@ header#nav{background:#fffffff2!important;border-bottom:0!important;box-shadow:0
   .page-banner h1{font-size:clamp(60px,4vw,88px)}
   .hm{max-width:1920px;margin-inline:auto}
 }
+
+/* Animated red accent shared across card components */
+.card-line-host{position:relative}
+.card-red-line{
+  position:absolute;
+  z-index:10;
+  right:0;
+  bottom:0;
+  left:0;
+  height:5px;
+  border-bottom-right-radius:inherit;
+  border-bottom-left-radius:inherit;
+  background:linear-gradient(90deg,transparent 35%,#ffd9db 50%,transparent 65%) 100% 0/250% 100%,var(--red);
+  pointer-events:none;
+  animation:siteCardLine 2.8s linear infinite;
+}
+@keyframes siteCardLine{to{background-position:-67% 0,0 0}}
+@media(prefers-reduced-motion:reduce){.card-red-line{animation:none}}
