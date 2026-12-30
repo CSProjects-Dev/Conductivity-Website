@@ -30,3 +30,8 @@
 .write button{cursor:pointer;border:0}
 @media(max-width:900px){.list{grid-template-columns:1fr 1fr}.sum{grid-template-columns:1fr;gap:20px;text-align:center}}
 @media(max-width:600px){.list,.write{grid-template-columns:1fr}.write{padding:24px 18px}}
+@media(max-width:480px){
+  .sum{padding:24px 18px}
+  .tools button{flex:1 1 auto;padding-inline:14px}
+  .tools select{flex:1 1 100%;min-width:0}
+}

@@ -334,3 +334,27 @@ header#nav{background:#fffffff2!important;border-bottom:0!important;box-shadow:0
 @media(max-width:1150px){.dd-list{width:100%}#menu .dd-list a{font-size:14px}}
 #menu a.btn{font-size:14px;font-weight:700}
 #menu a.btn,#menu a.btn:hover,#menu a.btn:focus-visible,#menu a.btn.active{color:#fff!important}
+
+/* Responsive sizing shared by every page */
+:where(main,section,article,aside,form){min-width:0}
+:where(img,video,canvas){max-width:100%}
+
+@media(max-width:480px){
+  #menu{height:calc(100dvh - var(--head));padding:22px}
+  #menu a:not(.btn){white-space:normal}
+  .page-banner{padding:40px 6%;border-radius:20px}
+  .page-banner h1{font-size:clamp(28px,8.5vw,40px);line-height:1.15}
+  footer.site{padding-inline:16px}
+}
+
+@media(max-width:420px){
+  .bp-tools{grid-template-columns:minmax(0,1fr)}
+  .bp-tools a:nth-child(even){top:0}
+  .tools input{flex-basis:100%;min-width:0}
+}
+
+@media(min-width:1600px){
+  .page-banner{max-width:1800px;margin-inline:auto!important}
+  .page-banner h1{font-size:clamp(60px,4vw,88px)}
+  .hm{max-width:1920px;margin-inline:auto}
+}

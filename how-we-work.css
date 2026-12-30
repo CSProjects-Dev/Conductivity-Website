@@ -94,3 +94,13 @@
 .tg-lock p{margin:0;color:#fff}.tg-lock strong{background:#e31b23;border-radius:30px;padding:10px 28px;font-size:18px;animation:soon 2.4s infinite}
 @keyframes soon{0%{box-shadow:0 0 0 0 #e31b23aa}70%,100%{box-shadow:0 0 0 16px #e31b2300}}
 @media(prefers-reduced-motion:reduce){.tg-lock strong{animation:none}}
+
+@media(min-width:561px) and (max-width:900px){
+  #hw-root .over,#hw-root .tools6,#hw-root .assess{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #hw-root .tools6 li:last-child:nth-child(odd){grid-column:1/-1}
+}
+
+@media(min-width:1600px){
+  #hw-root .hw{padding-block:clamp(80px,5vw,120px)}
+  #hw-root .over,#hw-root .tools6,#hw-root .assess,#hw-root .cycle,#hw-root .flowline{max-width:1320px}
+}
