@@ -16,7 +16,7 @@
   <a href="services.html">Services</a>
   <a href="Edu-Directory.html">Education Directory</a>
   <a href="how-we-work.html">How We Work</a>
-  <a href="contact.html" class="btn red">view us</a>
+  <a href="contact.html" class="btn red">Contact Us</a>
 </nav></header>
 <main id="home" class="homepage">
 <div class="hm">
@@ -27,7 +27,7 @@
   <i style="--img:url(images/img\ 4.jpg);--d:18s"></i></div>
 <div class="hm-in"><div class="hm-copy">
 <span class="kicker">People · Opportunities · Growth</span>
-<h1>Connecting talent.<br>Creating <span class="rotator"><b id="word">Opportunity.</b></span></h1>
+<h1>Connecting talent.<br>Creating <span class="rotator"><b id="word">opportunity.</b></span></h1>
 <p>We help the world access, prepare and sustain top-tier talent through readiness programmes and pipeline solutions.</p>
 <a href="#solutions" class="btn red">Explore our solutions</a> <a href="how-we-work.html#talent" class="btn line">Discover Talent Grid</a>
 </div><div class="hm-cards"><a href="services.html" style="--d:0.3s"><i class="fa-solid fa-building"></i><span><b>Business Solutions</b>HR, Tech/Info and Leadership</span><em>→</em></a><a href="services.html" style="--d:0.48s"><i class="fa-solid fa-users"></i><span><b>Talent Development</b>EOR/PEO, ODE and Training</span><em>→</em></a><a href="how-we-work.html#talent" style="--d:0.6599999999999999s"><i class="fa-solid fa-network-wired"></i><span><b>Talent Grid</b>Verified professional profiles</span><em>→</em></a></div></div>
@@ -98,60 +98,72 @@
   </div>
 </section>
 
-<section id="solutions" class="role-sec">
-  <div class="rv-head">
+<section id="solutions" class="rl">
+  <div class="rl-head">
     <h2 class="reveal">The Role of <em>Conductivity</em></h2>
-    <p class="reveal">We act as the link that lets talent flow between government, industry, families and academia.</p>
+    <p class="rl-lead reveal">We act as the link that lets talent flow between government, industry, families and academia.</p>
   </div>
-  <div class="rv">
-  <div class="rv-stage" aria-hidden="true">
-    <div class="rv-bg on" style="--img:url(images/government.jpg)"></div>
-    <div class="rv-bg" style="--img:url(images/industry.jpg)"></div>
-    <div class="rv-bg" style="--img:url(images/society.jpg)"></div>
-    <div class="rv-bg" style="--img:url(images/academia.jpg)"></div>
-    <div class="rv-wipe"></div>
-  </div>
-  <div class="rv-slides">
-    <article class="rv-slide on">
-      <div class="rv-text">
-        <p>Government challenge: <s>Slow reach</s></p>
+  <div class="rl-wrap" id="roleFlow">
+    <div class="rl-stage">
+      <div class="rl-map">
+        <svg viewBox="0 0 480 480" aria-hidden="true">
+          <g class="rl-wire"><path class="base" d="M240 240C240 150 175 86 86 86"/><path class="live" pathLength="1" d="M240 240C240 150 175 86 86 86"/><circle r="5"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite" path="M240 240C240 150 175 86 86 86"/></circle></g>
+          <g class="rl-wire"><path class="base" d="M240 240C240 150 305 86 394 86"/><path class="live" pathLength="1" d="M240 240C240 150 305 86 394 86"/><circle r="5"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite" path="M240 240C240 150 305 86 394 86"/></circle></g>
+          <g class="rl-wire"><path class="base" d="M240 240C240 325 305 374 394 374"/><path class="live" pathLength="1" d="M240 240C240 325 305 374 394 374"/><circle r="5"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M240 240C240 325 305 374 394 374"/></circle></g>
+          <g class="rl-wire"><path class="base" d="M240 240C240 325 175 374 86 374"/><path class="live" pathLength="1" d="M240 240C240 325 175 374 86 374"/><circle r="5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M240 240C240 325 175 374 86 374"/></circle></g>
+        </svg>
+        <div class="rl-hub"><img src="images/logo.png" alt="Conductivity"></div>
+        <button type="button" class="rl-node n1" data-to="0"><span><i class="fa-solid fa-landmark" aria-hidden="true"></i></span>Government</button>
+        <button type="button" class="rl-node n2" data-to="1"><span><i class="fa-solid fa-industry" aria-hidden="true"></i></span>Industry</button>
+        <button type="button" class="rl-node n3" data-to="2"><span><i class="fa-solid fa-people-roof" aria-hidden="true"></i></span>Family &amp; Society</button>
+        <button type="button" class="rl-node n4" data-to="3"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>Academia</button>
+      </div>
+      <p class="rl-count"><b id="roleNum">0</b><span>of 4 groups<br>connected</span></p>
+    </div>
+    <div class="rl-cards">
+      <article class="rl-card">
+        <header><i class="fa-solid fa-landmark" aria-hidden="true"></i><span>Government</span><b aria-hidden="true">1</b></header>
+        <p class="rl-was">Challenge: <s>Slow reach</s></p>
         <h3>Bridging policy and people</h3>
-      </div>
-      <ul class="rv-list"><li>One clear channel for programmes and schemes</li><li>Workforce insights to support planning</li><li>Public and private partnership support</li></ul>
-    </article>
-    <article class="rv-slide">
-      <div class="rv-text">
-        <p>Industry challenge: <s>Missing skills</s></p>
+        <ul>
+          <li>One clear channel for programmes and schemes</li>
+          <li>Workforce insights to support planning</li>
+          <li>Public and private partnership support</li>
+        </ul>
+      </article>
+      <article class="rl-card">
+        <header><i class="fa-solid fa-industry" aria-hidden="true"></i><span>Industry</span><b aria-hidden="true">2</b></header>
+        <p class="rl-was">Challenge: <s>Missing skills</s></p>
         <h3>Matching employers with ready talent</h3>
-      </div>
-      <ul class="rv-list"><li>Verified profiles through Talent Grid</li><li>HR, EOR/PEO and hiring support</li><li>Job-focused training programmes</li></ul>
-    </article>
-    <article class="rv-slide">
-      <div class="rv-text">
-        <p>Family &amp; Society challenge: <s>Little guidance</s></p>
+        <ul>
+          <li>Verified profiles through Talent Grid</li>
+          <li>HR, EOR/PEO and hiring support</li>
+          <li>Job-focused training programmes</li>
+        </ul>
+      </article>
+      <article class="rl-card">
+        <header><i class="fa-solid fa-people-roof" aria-hidden="true"></i><span>Family &amp; Society</span><b aria-hidden="true">3</b></header>
+        <p class="rl-was">Challenge: <s>Little guidance</s></p>
         <h3>Guiding families toward informed choices</h3>
-      </div>
-      <ul class="rv-list"><li>Career counselling for students and parents</li><li>Awareness of new and emerging fields</li><li>Support for women entering the workforce</li></ul>
-    </article>
-    <article class="rv-slide">
-      <div class="rv-text">
-        <p>Academia challenge: <s>Less practice</s></p>
+        <ul>
+          <li>Career counselling for students and parents</li>
+          <li>Awareness of new and emerging fields</li>
+          <li>Support for women entering the workforce</li>
+        </ul>
+      </article>
+      <article class="rl-card">
+        <header><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Academia</span><b aria-hidden="true">4</b></header>
+        <p class="rl-was">Challenge: <s>Less practice</s></p>
         <h3>Connecting classrooms to workplaces</h3>
-      </div>
-      <ul class="rv-list"><li>Internship and placement links</li><li>Industry input into course design</li><li>Mentoring and research collaboration</li></ul>
-    </article>
+        <ul>
+          <li>Internship and placement links</li>
+          <li>Industry input into course design</li>
+          <li>Mentoring and research collaboration</li>
+        </ul>
+      </article>
+    </div>
   </div>
-  <div class="rv-row">
-    <a href="contact.html" class="rv-cta">Work with us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-    <div class="rv-ctrl"><button type="button" data-go="-1" aria-label="Previous group"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><button type="button" class="rv-play" aria-label="Pause slides"><i class="fa-solid fa-pause" aria-hidden="true"></i></button><button type="button" data-go="1" aria-label="Next group"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
-  </div>
-  <div class="rv-nav" role="group" aria-label="Choose a group">
-    <button type="button" class="on" aria-pressed="true"><i class="fa-solid fa-landmark" aria-hidden="true"></i><span>Government</span><b class="rv-time" aria-hidden="true"></b></button>
-    <button type="button" class="" aria-pressed="false"><i class="fa-solid fa-industry" aria-hidden="true"></i><span>Industry</span><b class="rv-time" aria-hidden="true"></b></button>
-    <button type="button" class="" aria-pressed="false"><i class="fa-solid fa-people-roof" aria-hidden="true"></i><span>Family &amp; Society</span><b class="rv-time" aria-hidden="true"></b></button>
-    <button type="button" class="" aria-pressed="false"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Academia</span><b class="rv-time" aria-hidden="true"></b></button>
-  </div>
-  </div>
+  <a href="contact.html" class="rl-cta">Work with us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </section>
 
 <section id="events" class="events">
@@ -189,7 +201,6 @@
     </div>
     <div>
       <h4>Company</h4>
-      <a href="index.html">Home</a>
       <a href="about.html">About Us</a>
       <a href="index.html#solutions">Solutions</a>
       <a href="how-we-work.html">How We Work</a>

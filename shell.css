@@ -289,6 +289,10 @@ footer.site .cols>div:last-child p,footer.site .cols>div:last-child a{display:gr
 footer.site .cols>div:last-child i{line-height:19px;text-align:center}
 footer.site .legal{margin-top:16px;padding:10px 0;font-size:12px}
 .ft-mark{height:clamp(30px,4.5vw,60px);margin:0 -5%}
+/* bigger footer word: change these three numbers to resize it (phone, scaling, desktop). The waves keep their size */
+.ft-mark{height:clamp(56px,8.5vw,115px)}
+.ft-wave{height:clamp(17px,2.5vw,33px)}
+.ft-wave+.ft-wave{height:clamp(12px,1.8vw,24px)}
 @media(max-width:900px){footer.site .cols{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){
   footer.site .cols{grid-template-columns:1fr 1fr;gap:18px 16px}
