@@ -225,7 +225,9 @@ if (role) {
   sync();
 }
 
-/* Regions Served: the map and the tiles light up one region after another */
+/* Regions Served: the map and the tiles light up one region after another.
+   Click a region to go to it; the motion then carries on from there.
+   Moving the mouse over a tile does nothing */
 const rgMap = document.querySelector('.rg-map');
 if (rgMap) {
   const EVERY = 3000; // how long each region stays lit (ms)
@@ -237,7 +239,12 @@ if (rgMap) {
     [tiles, pins, lines].forEach(set => set.forEach((e, k) => e.classList.toggle('on', k === at)));
   };
   const run = () => { clearInterval(timer); if (!calm) timer = setInterval(() => light(at + 1), EVERY); };
-  tiles.forEach((t, k) => t.addEventListener('pointerenter', () => { light(k); run(); }));
+  tiles.forEach((t, k) => {
+    t.tabIndex = 0; // also works with the keyboard: Tab, then Enter
+    t.setAttribute('role', 'button');
+    t.onclick = () => { light(k); run(); };
+    t.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t.onclick(); } };
+  });
   new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return clearInterval(timer);
     if (at < 0) light(0);

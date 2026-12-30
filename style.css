@@ -830,7 +830,7 @@ h2 em{font-style:normal;color:var(--red)}
 .logo-card img{max-width:100%;max-height:100%;border-radius:4px}
 .logo-card:has(img):hover{background:#fff;transform:translateY(-8px) rotateX(12deg) scale(1.08);box-shadow:0 18px 30px #e31b2366}
 .regions{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;max-width:1150px;margin:auto}
-.regions figure{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;font-weight:700;font-size:14px}.regions img{width:100%;height:100px;object-fit:contain;transition:scale .35s}.regions figure:hover img{scale:1.18}
+.regions figure{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;font-weight:700;font-size:14px}.regions img{width:100%;height:100px;object-fit:contain;transition:scale .35s}
 .contact{background:#eef0f8!important;color:var(--navy);margin-bottom:0;padding-bottom:110px}
 .contact .info{padding:40px 32px;border-radius:24px;color:#fff;background:linear-gradient(160deg,#121142ed,#121142c9),url(images/industry.jpg) center/cover}
 .contact #cform{box-shadow:0 25px 60px #12114226}
@@ -1204,10 +1204,10 @@ body{overflow-x:clip} /* "hidden" would stop the cards from sticking */
 .homepage .regions figure{position:relative;isolation:isolate;overflow:hidden;gap:16px;padding:28px 14px 20px;border-radius:20px;color:#fff;background:#000d2a;font-size:16px;box-shadow:0 16px 34px #12114233}
 .homepage .regions figure.show{transition:opacity .7s,transform .4s cubic-bezier(.3,1.5,.5,1),box-shadow .4s}
 .homepage .regions figure::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--red);transform:translateY(101%);transition:transform .45s cubic-bezier(.65,0,.15,1)}
-.homepage .regions figure.show:hover{transform:translateY(-8px);box-shadow:0 26px 44px #12114259}
-.homepage .regions figure:hover::before{transform:none}
+/* no hover effect on the tiles: only the motion or a click lights them up */
+.homepage .regions figure{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.homepage .regions figure:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 .homepage .regions img{height:92px;border-radius:12px;background:#000d2a}
-.homepage .regions figure:hover img{scale:1.08}
 /* world map: lines run from Karachi to each region in turn */
 .rg-map{position:relative;max-width:1180px;margin:6px auto 0}
 .rg-map svg{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke-linecap:round}
@@ -1224,7 +1224,8 @@ body{overflow-x:clip} /* "hidden" would stop the cards from sticking */
 .rg-map .on span{opacity:1;translate:-50% 0;transition-delay:.35s}
 .rg-map .hq span{left:18px;bottom:auto;top:-7px;padding:0;background:none;color:var(--navy);opacity:1;translate:none}
 .homepage .regions figure.on::before{transform:none}
-.homepage .regions figure.show.on{transform:translateY(-8px)}
+.homepage .regions figure.show.on{transform:translateY(-8px);box-shadow:0 26px 44px #12114259}
+.homepage .regions figure.on img{scale:1.08}
 @media(max-width:1100px){.homepage .logo-grid{--c:6}}
 @media(max-width:600px){
   .homepage #clients{padding:56px 12px 52px}
@@ -1239,4 +1240,4 @@ body{overflow-x:clip} /* "hidden" would stop the cards from sticking */
   .rg-map span{font-size:12px;padding:5px 11px;bottom:12px}
   .rg-map .hq span{left:11px;top:-6px}
 }
-@media(prefers-reduced-motion:reduce){.homepage .logo-grid::after{display:none}.homepage :is(.logo-card,.regions figure):hover img{scale:1}}
+@media(prefers-reduced-motion:reduce){.homepage .logo-grid::after{display:none}.homepage .logo-card:hover img{scale:1}}
