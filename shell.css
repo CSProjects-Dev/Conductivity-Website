@@ -305,8 +305,8 @@ footer.site .legal{border-top-color:transparent}
   footer.site .legal{justify-content:center;text-align:center;padding-bottom:4px}
 }
 
-/* Navbar to match the reference design */
-header#nav{background:#fffffff2!important;border-bottom:0!important;box-shadow:0 4px 18px #12114218!important}
+/* Floating glass navbar */
+header#nav,header#nav.scrolled{inset:12px 3% auto;width:auto;max-width:1600px;height:calc(var(--head) - 16px);margin:0 auto;padding:0 clamp(16px,3vw,42px);border:1px solid #1211422e;border-radius:999px;background:rgba(255,255,255,.76)!important;box-shadow:0 12px 36px #1211421c!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 #menu{gap:32px}
 #menu a{font-size:15px;font-weight:600;background:none}
 #menu a:hover,#menu a.active{color:#0a3db8}
@@ -324,6 +324,7 @@ header#nav{background:#fffffff2!important;border-bottom:0!important;box-shadow:0
 #menu .dd-list a i{width:auto;font-size:14px}
 #menu .dd-list a:hover,#menu .dd-list a:focus-visible,#menu .dd-list a.active{background:#1211420a;color:var(--navy)}
 @media(max-width:1150px){#menu{gap:18px}.dd-list{width:100%;translate:none;left:auto}.dd:hover .dd-list{translate:none}#menu .dd-list a{padding:12px 14px;font-size:17px}}
+@media(max-width:1150px){#menu{border:1px solid #12114224;border-radius:22px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 16px 36px #12114224}}
 
 /* Smaller Blogs dropdown, red hover as before */
 #menu a:not(.btn){background:linear-gradient(var(--red),var(--red)) left bottom/0 2px no-repeat}

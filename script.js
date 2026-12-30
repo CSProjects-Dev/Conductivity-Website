@@ -54,6 +54,91 @@ document.querySelectorAll('.tilt').forEach(c => tilt(c, c, 14));
 const io = new IntersectionObserver(list => list.forEach(e => e.isIntersecting && e.target.classList.add('show')));
 document.querySelectorAll('.reveal').forEach(e => io.observe(e));
 
+/* Decorative navy-to-red particle fields on the homepage */
+const particleCanvas = document.querySelector('.homepage>.particle-field');
+if (particleCanvas) {
+  const ctx = particleCanvas.getContext('2d');
+  if (!ctx) throw new Error('Unable to initialize the homepage particle canvas.');
+  const main = particleCanvas.parentElement;
+  const events = $('events'), clients = $('clients');
+  const controls = clients.querySelector('.client-controls');
+  let frame = 0, lastTime = 0;
+  let width = 0, height = 0, visible = false, dots = [];
+  const makeDot = () => {
+    const y = Math.random() < .3 ? Math.random() * Math.min(200, height) : Math.random() * height;
+    return {
+      x: Math.random() * width,
+      y,
+      phase: Math.random() * Math.PI * 2,
+      speed: 45 + Math.random() * 30,
+      radius: 1.2 + Math.random() * 1.7,
+      alpha: .35 + Math.random() * .45
+    };
+  };
+  const colorAt = x => {
+    const t = x < width / 2 ? x / (width / 2) : (x - width / 2) / (width / 2);
+    const start = x < width / 2 ? [18, 17, 66] : [190, 174, 202];
+    const end = x < width / 2 ? [190, 174, 202] : [227, 27, 35];
+    return start.map((value, i) => Math.round(value + (end[i] - value) * t));
+  };
+  const draw = (time, delta) => {
+    ctx.clearRect(0, 0, width, height);
+    dots.forEach(dot => {
+      dot.x = (dot.x + dot.speed * delta) % width;
+      const y = dot.y + Math.sin(time * .00045 + dot.phase) * 2.5;
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(${colorAt(dot.x).join(',')},${dot.alpha})`;
+      ctx.arc(dot.x, y, dot.radius, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  };
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    lastTime = 0;
+  };
+  const animate = time => {
+    frame = 0;
+    if (!visible || calm || document.hidden) return;
+    const delta = lastTime ? Math.min((time - lastTime) / 1000, .05) : 0;
+    draw(time, delta);
+    lastTime = time;
+    frame = requestAnimationFrame(animate);
+  };
+  const start = () => {
+    if (!visible || calm || document.hidden || frame) return;
+    frame = requestAnimationFrame(animate);
+  };
+  const resize = () => {
+    const mainRect = main.getBoundingClientRect();
+    const eventsRect = events.getBoundingClientRect();
+    const controlsRect = controls.getBoundingClientRect();
+    const top = eventsRect.top - mainRect.top + events.querySelector('h2').offsetTop;
+    width = main.clientWidth;
+    height = Math.max(0, controlsRect.bottom - mainRect.top - top);
+    particleCanvas.style.top = `${top}px`;
+    particleCanvas.style.height = `${height}px`;
+    const scale = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(12000000 / Math.max(1, width * height)));
+    particleCanvas.width = Math.round(width * scale);
+    particleCanvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    dots = Array.from({ length: Math.min(420, Math.max(100, Math.round(height / 9))) }, makeDot);
+    draw(performance.now(), 0);
+    start();
+  };
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(main);
+  resizeObserver.observe(events);
+  resizeObserver.observe(clients);
+  resizeObserver.observe(controls);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) start();
+    else stop();
+  }, { threshold: 0 }).observe(particleCanvas);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+}
+
 if ($('net')) {
 /* Connected-particle background */
 const c = $('net'), g = c.getContext('2d');
@@ -231,18 +316,53 @@ if (rgMap) {
   const EVERY = 3000; // how long each region stays lit (ms)
   const tiles = [...document.querySelectorAll('.regions figure')];
   const pins = [...rgMap.querySelectorAll('b:not(.hq)')], lines = [...rgMap.querySelectorAll('.rg-go path')];
-  let at = -1, timer;
+  let at = -1, hovered = null, selected = null, visible = false, timer;
   const light = n => {
-    at = n % tiles.length;
+    at = (n + tiles.length) % tiles.length;
     [tiles, pins, lines].forEach(set => set.forEach((e, k) => e.classList.toggle('on', k === at)));
   };
-  const run = () => { clearInterval(timer); if (!calm) timer = setInterval(() => light(at + 1), EVERY); };
-  tiles.forEach((t, k) => t.addEventListener('pointerenter', () => { light(k); run(); }));
+  const stop = () => { clearTimeout(timer); timer = null; };
+  const run = () => {
+    stop();
+    if (!calm && visible && hovered === null && selected === null) {
+      timer = setTimeout(() => { light(at + 1); run(); }, EVERY);
+    }
+  };
+  const select = k => {
+    selected = k;
+    tiles.forEach((tile, n) => tile.setAttribute('aria-pressed', String(n === k)));
+    light(k);
+    stop();
+  };
+  tiles.forEach((t, k) => {
+    t.addEventListener('pointerenter', () => { hovered = k; light(k); stop(); });
+    t.addEventListener('pointerleave', () => {
+      hovered = null;
+      if (selected === null) run();
+      else { light(selected); stop(); }
+    });
+    t.addEventListener('click', () => select(k));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        select(k);
+      }
+    });
+  });
+  document.addEventListener('pointerdown', e => {
+    if (!(e.target instanceof Element) || !e.target.closest('.regions figure')) {
+      if (selected === null) return;
+      selected = null;
+      tiles.forEach(tile => tile.setAttribute('aria-pressed', 'false'));
+      run();
+    }
+  });
   new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return clearInterval(timer);
+    visible = e.isIntersecting;
+    if (!visible) return stop();
     if (at < 0) light(0);
     run();
-  }, { threshold: .3 }).observe(rgMap);
+  }, { threshold: .1 }).observe(rgMap.closest('.rg') || rgMap);
 }
 
 if ($('slider')) {
@@ -275,6 +395,86 @@ $('cform').onsubmit = e => {
 };
 }
 
+
+/* Client cards carousel */
+if ($('client-carousel')) {
+  const carousel = $('client-carousel');
+  const rows = [...carousel.querySelectorAll('.client-row')];
+  const controls = [...carousel.querySelectorAll('[data-client-step]')];
+  let timer = 0, hovering = false, focused = false, drag = null;
+
+  rows.forEach(row => {
+    const track = row.querySelector('.client-track');
+    const duplicate = track.cloneNode(true);
+    duplicate.setAttribute('aria-hidden', 'true');
+    row.append(duplicate);
+    const firstCard = track.querySelector('.logo-card');
+    const offset = firstCard ? firstCard.getBoundingClientRect().width * .42 : 0;
+    const loopWidth = track.getBoundingClientRect().width;
+    row.scrollLeft = (Number(row.dataset.direction) < 0 ? loopWidth : 0) + offset;
+
+    row.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      drag = { row, id: event.pointerId, x: event.clientX, scroll: row.scrollLeft };
+      row.classList.add('dragging');
+      row.setPointerCapture(event.pointerId);
+      stop();
+    });
+    row.addEventListener('pointermove', event => {
+      if (drag && drag.id === event.pointerId) drag.row.scrollLeft = drag.scroll - (event.clientX - drag.x);
+    });
+    const endDrag = event => {
+      if (!drag || drag.id !== event.pointerId) return;
+      const active = drag;
+      drag = null;
+      active.row.classList.remove('dragging');
+      if (active.row.hasPointerCapture(event.pointerId)) active.row.releasePointerCapture(event.pointerId);
+      start();
+    };
+    row.addEventListener('pointerup', endDrag);
+    row.addEventListener('pointercancel', endDrag);
+    row.addEventListener('lostpointercapture', endDrag);
+    row.addEventListener('dragstart', event => event.preventDefault());
+  });
+
+  const move = amount => rows.forEach(row => {
+    const track = row.querySelector('.client-track');
+    const firstCard = track.querySelector('.logo-card');
+    const loopWidth = track.getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+    const direction = Number(row.dataset.direction) || 1;
+    let target = row.scrollLeft + direction * amount * (firstCard.getBoundingClientRect().width + gap);
+    const max = row.scrollWidth - row.clientWidth;
+    while (target < 0) { row.scrollLeft += loopWidth; target += loopWidth; }
+    while (target > max) { row.scrollLeft -= loopWidth; target -= loopWidth; }
+    row.scrollTo({ left: target, behavior: calm ? 'auto' : 'smooth' });
+  });
+
+  function stop() { clearInterval(timer); timer = 0; }
+  function start() {
+    stop();
+    if (calm || hovering || focused || drag || document.hidden) return;
+    timer = setInterval(() => rows.forEach(row => {
+      const track = row.querySelector('.client-track');
+      const loopWidth = track.getBoundingClientRect().width;
+      const direction = Number(row.dataset.direction) || 1;
+      row.scrollLeft += direction * 0.7;
+      if (direction > 0 && row.scrollLeft >= loopWidth) row.scrollLeft -= loopWidth;
+      if (direction < 0 && row.scrollLeft <= 0) row.scrollLeft += loopWidth;
+    }), 20);
+  }
+
+  controls.forEach(button => button.addEventListener('click', () => move(Number(button.dataset.clientStep))));
+  carousel.addEventListener('pointerenter', () => { hovering = true; stop(); });
+  carousel.addEventListener('pointerleave', () => { hovering = false; start(); });
+  carousel.addEventListener('focusin', () => { focused = true; stop(); });
+  carousel.addEventListener('focusout', event => {
+    focused = carousel.contains(event.relatedTarget);
+    if (!focused) start();
+  });
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  start();
+}
 
 /* Recent events carousel */
 if ($('carousel')) {

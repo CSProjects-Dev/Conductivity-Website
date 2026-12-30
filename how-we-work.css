@@ -36,9 +36,9 @@
 .work2 .page-banner{background:linear-gradient(rgba(18,17,66,.7),rgba(18,17,66,.7)),var(--img) center/cover}
 
 /* Cards: blue glow on top, red glow below, corner circle, travelling light */
-#hw-root .card,#hw-root .panel{position:relative;overflow:hidden;isolation:isolate;border-bottom:0;box-shadow:0 -12px 32px -8px rgba(59,110,220,.38),0 16px 34px -10px rgba(227,27,35,.34)}
+#hw-root .card,#hw-root .panel{position:relative;overflow:hidden;isolation:isolate;border-bottom:6px solid var(--red);box-shadow:0 -12px 32px -8px rgba(59,110,220,.38),0 16px 34px -10px rgba(227,27,35,.34)}
 #hw-root .card:hover{box-shadow:0 -18px 40px -8px rgba(59,110,220,.55),0 24px 44px -10px rgba(227,27,35,.5)}
-#hw-root .card::after,#hw-root .panel::after{content:"";position:absolute;left:0;right:0;top:auto;bottom:0;width:auto;height:6px;opacity:1;transform:none;background:linear-gradient(90deg,transparent 35%,#ffd9db 50%,transparent 65%) 0 0/250% 100%,#e31b23;animation:light 2.8s linear infinite}
+#hw-root .card::after,#hw-root .panel::after{content:none}
 @keyframes light{from{background-position:100% 0,0 0}to{background-position:-67% 0,0 0}}
 
 /* Talent Identification: connected timeline */
@@ -53,7 +53,7 @@
 #hw-root .glass{flex:1;align-self:stretch;padding:38px 28px 34px;border-radius:22px;background:linear-gradient(160deg,#2c2a68,#1c1b50);color:#fff;transition:transform .35s,box-shadow .35s}
 #hw-root .glass h3,#hw-root .glass p{color:#fff}#hw-root .glass h3{margin:8px 0 10px}
 @media(max-width:800px){#hw-root .flowline{grid-template-columns:1fr}.tl-track{display:none}.tl-node{margin-bottom:20px}}
-@media(prefers-reduced-motion:reduce){#hw-root .card::after,#hw-root .panel::after,.tl-track i,.tl-node{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.tl-track i,.tl-node{animation:none!important}}
 #hw-root .tl-step{min-width:0;width:100%}#hw-root .glass{width:100%;box-sizing:border-box}
 #hw-root .glass .tag{display:block;background:none;border:0;padding:0;margin:0;color:#ff7a80;font-weight:800}
 
@@ -104,4 +104,19 @@
 @media(min-width:1600px){
   #hw-root .hw{padding-block:clamp(80px,5vw,120px)}
   #hw-root .over,#hw-root .tools6,#hw-root .assess,#hw-root .cycle,#hw-root .flowline{max-width:1320px}
+}
+
+.talent-pipeline{position:relative;isolation:isolate;display:grid;place-items:start center;min-height:clamp(440px,48vw,620px);margin:16px var(--gap) 0;padding:clamp(42px,5vw,68px) 20px 24px;overflow:hidden;border-radius:26px;background:#d9eaf4;color:var(--navy);text-align:center}
+.tp-scenery{position:absolute;z-index:-1;inset:0;width:100%;height:100%}
+.tp-brand{display:flex;flex-direction:column;align-items:center}
+.tp-brand img{display:block;width:clamp(220px,28vw,360px);max-width:80vw;height:auto;max-height:82px;object-fit:contain;mix-blend-mode:multiply}
+.tp-brand p{margin:8px 0 0;font:800 clamp(9px,1vw,13px)/1.4 var(--sans);letter-spacing:.22em}
+.tp-arc{width:80px;height:20px;margin:12px auto 10px;border-top:3px solid #f47e2b;border-radius:50%}
+.talent-pipeline h2{width:auto;margin:0;font:800 clamp(30px,4vw,48px)/1.1 var(--sans)!important;letter-spacing:-.04em!important;text-shadow:0 2px 18px #fff9}
+.talent-pipeline h2::after{display:none}
+@media(max-width:600px){
+  .talent-pipeline{min-height:410px;margin-inline:var(--gap);padding-top:38px;border-radius:20px}
+  .tp-brand img{width:min(72vw,260px);max-height:68px}
+  .tp-brand p{font-size:9px;letter-spacing:.17em}
+  .talent-pipeline h2{font-size:32px!important}
 }

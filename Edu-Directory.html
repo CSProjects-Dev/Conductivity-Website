@@ -2112,11 +2112,11 @@ h1, h2, h3, h4, .hero h1, .mt-title, .card-name, .uni-card-name,
 <style>
   /* ============ NAVBAR: same layout as index.html ============ */
   html header#nav, html header#nav.scrolled {
-    position: fixed; inset: 0 0 auto; z-index: 400;
+    position: fixed; inset: 12px 3% auto; z-index: 400;
     display: flex; justify-content: space-between; align-items: center; gap: 20px;
-    width: auto; max-width: none; height: var(--head); margin: 0; padding: 0 4% 0 6%;
-    background: #fff; border: 0; border-bottom: 3px solid #e31b23; border-radius: 0;
-    box-shadow: 0 6px 24px #1211421a;
+    width: auto; max-width: 1600px; height: calc(var(--head) - 16px); margin: 0 auto; padding: 0 clamp(16px, 3vw, 42px);
+    background: rgba(255,255,255,.76); border: 1px solid #1211422e; border-radius: 999px;
+    box-shadow: 0 12px 36px #1211421c; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: normal;
     -webkit-font-smoothing: auto;
   }
@@ -2131,7 +2131,7 @@ h1, h2, h3, h4, .hero h1, .mt-title, .card-name, .uni-card-name,
   html #menu a.btn:hover { transform: translateY(-3px); box-shadow: 0 14px 28px #12114233; }
   html main#home.page { padding-top: var(--head) !important; }
   @media (max-width: 600px) {
-    html header#nav, html header#nav.scrolled { padding: 0 5% 0 7%; }
+    html header#nav, html header#nav.scrolled { padding: 0 16px; }
   }
 
   /* ============ REVIEWS BUTTON: above "Expert Advice" ============ */
