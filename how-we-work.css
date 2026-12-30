@@ -1,0 +1,96 @@
+.work2 .page-banner{background:linear-gradient(#12114299,#12114299),var(--img) center/cover}
+#hw-root .rv{opacity:0;translate:0 24px;transition:opacity .7s var(--d,0ms),translate .7s var(--d,0ms),transform .3s,box-shadow .3s}
+#hw-root .rv[data-in]{opacity:1;translate:0 0}
+#hw-root .card,#hw-root .stair{position:relative;overflow:hidden;isolation:isolate}
+#hw-root .card:hover{transform:translateY(-6px);box-shadow:0 18px 36px #12114226;transition-delay:0s}
+#hw-root .big{position:absolute;z-index:-1;right:18px;bottom:36px;font:800 120px/1 'Playfair Display',serif;color:#12114214;transform:scaleY(1.9);transform-origin:bottom;pointer-events:none}
+.stairs{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;max-width:1100px;margin:40px auto 0;text-align:left}
+#hw-root .stair{padding:32px 28px;min-height:250px;background:#22204f;border-top:8px solid #5b87c7;color:#fff}
+#hw-root .stair.s1{min-height:340px;background:#2a2860}#hw-root .stair.s2{min-height:430px;background:#323072;border-color:#e31b23}
+#hw-root .stair .big{color:#ffffff17;bottom:0}.stair .tag{color:#ff7a80;font-weight:800}
+#hw-root .stair h3,#hw-root .stair p{color:#fff}
+.assess{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:40px auto 0;text-align:left}
+#hw-root .assess .card{background:#fff;color:#121142;padding:32px 28px;min-height:230px;border-radius:24px;border-bottom:6px solid #e31b23}
+#hw-root .panel{position:relative;overflow:visible}
+.bubble{position:absolute;top:-42px;right:-24px;width:96px;height:96px;border-radius:50%;background:#5b87c7;color:#fff;display:grid;place-items:center;font:800 34px 'Playfair Display',serif;box-shadow:0 12px 28px #5b87c766}
+#hw-root .pane{animation:pane .45s ease-out}@keyframes pane{from{opacity:0;transform:translateY(12px)}}
+.meter{height:10px;background:#eef0f8;border-radius:9px;margin:24px 0}.meter i{display:block;height:100%;background:#e31b23;border-radius:9px;transition:width .5s}
+@media(max-width:800px){.stairs,.assess{grid-template-columns:1fr}#hw-root .stair{min-height:230px}#hw-root .stair.s1{margin-left:5%}#hw-root .stair.s2{margin-left:10%}.bubble{right:-6px;width:76px;height:76px}}
+@media(prefers-reduced-motion:reduce){#hw-root *{transition:none!important;animation:none!important}}
+#hw-root .head{margin-bottom:36px}
+#hw-root .over .card,#hw-root .tools6 .card{min-height:260px}
+.meter{align-self:stretch;width:100%}
+/* Large circle behind the text, spilling past the top-left corner */
+#hw-root .panel{isolation:isolate}
+.bubble{z-index:-1;top:-30px;left:-26px;right:auto;width:180px;height:180px;opacity:.35;box-shadow:none}
+@media(max-width:800px){.bubble{top:-32px;left:-18px;right:auto;width:140px;height:140px}}
+/* Keep the circle inside the card */
+#hw-root .panel{overflow:hidden}
+/* Heading underline: full text width, red and blue split by a "\" cut */
+.work2 h2{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+.work2 h2::after{width:100%;height:8px;border-radius:0;background:linear-gradient(45deg,var(--red) calc(50% - 3px),transparent calc(50% - 3px) calc(50% + 3px),#040364 calc(50% + 3px))}
+.work2 .dark h2::after,.work2 #talent h2::after{background:linear-gradient(45deg,var(--red) calc(50% - 3px),transparent calc(50% - 3px) calc(50% + 3px),#5b87c7 calc(50% + 3px))}
+
+/* Banner: navy layer at 70% */
+.work2 .page-banner{background:linear-gradient(rgba(18,17,66,.7),rgba(18,17,66,.7)),var(--img) center/cover}
+
+/* Cards: blue glow on top, red glow below, corner circle, travelling light */
+#hw-root .card,#hw-root .panel{position:relative;overflow:hidden;isolation:isolate;border-bottom:0;box-shadow:0 -12px 32px -8px rgba(59,110,220,.38),0 16px 34px -10px rgba(227,27,35,.34)}
+#hw-root .card:hover{box-shadow:0 -18px 40px -8px rgba(59,110,220,.55),0 24px 44px -10px rgba(227,27,35,.5)}
+#hw-root .card::after,#hw-root .panel::after{content:"";position:absolute;left:0;right:0;top:auto;bottom:0;width:auto;height:6px;opacity:1;transform:none;background:linear-gradient(90deg,transparent 35%,#ffd9db 50%,transparent 65%) 0 0/250% 100%,#e31b23;animation:light 2.8s linear infinite}
+@keyframes light{from{background-position:100% 0,0 0}to{background-position:-67% 0,0 0}}
+
+/* Talent Identification: connected timeline */
+#hw-root .flowline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1100px;margin:30px auto 0;text-align:left}
+.tl-track{position:absolute;top:31px;left:16.6%;right:16.6%;height:3px;background:#ffffff26;overflow:hidden}
+.tl-track i{display:block;height:100%;width:40%;background:linear-gradient(90deg,transparent,#5b87c7,#fff,#e31b23,transparent);animation:travel 3s linear infinite}
+@keyframes travel{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.tl-step{display:flex;flex-direction:column;align-items:center}
+.tl-node{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#121142;border:3px solid #5b87c7;color:#fff;font-weight:800;font-size:22px;margin-bottom:34px;animation:pulse 3s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #5b87c7aa}70%,100%{box-shadow:0 0 0 18px #5b87c700}}
+.tl-step:nth-of-type(2) .tl-node{animation-delay:1s}.tl-step:nth-of-type(3) .tl-node{animation-delay:2s;border-color:#e31b23}
+#hw-root .glass{flex:1;align-self:stretch;padding:38px 28px 34px;border-radius:22px;background:linear-gradient(160deg,#2c2a68,#1c1b50);color:#fff;transition:transform .35s,box-shadow .35s}
+#hw-root .glass h3,#hw-root .glass p{color:#fff}#hw-root .glass h3{margin:8px 0 10px}
+@media(max-width:800px){#hw-root .flowline{grid-template-columns:1fr}.tl-track{display:none}.tl-node{margin-bottom:20px}}
+@media(prefers-reduced-motion:reduce){#hw-root .card::after,#hw-root .panel::after,.tl-track i,.tl-node{animation:none!important}}
+#hw-root .tl-step{min-width:0;width:100%}#hw-root .glass{width:100%;box-sizing:border-box}
+#hw-root .glass .tag{display:block;background:none;border:0;padding:0;margin:0;color:#ff7a80;font-weight:800}
+
+/* Red sigma watermark from the logo, same strength as the circle */
+#hw-root .card::before,#hw-root .panel::before{content:"";position:absolute;z-index:-1;inset:auto 14px 18px auto;width:110px;height:110px;border:0;border-radius:0;background:url(images/sigma.png) center/contain no-repeat;opacity:.3;transform:none}
+#hw-root .over .card::before,#hw-root .tools6 .card::before,#hw-root .assess .card::before{left:14px;right:auto}
+
+/* Talent Grid: photo under an 85% blue layer */
+#hw-root .tg{background:linear-gradient(rgba(16,24,100,.85),rgba(16,24,100,.85)),url(images/talent-bg.jpg) center/cover;overflow:hidden;padding-left:0;padding-right:0}
+.work2 #hw-root .tg h2::after{-webkit-mask:linear-gradient(45deg,#000 calc(50% - 3px),#0000 0 calc(50% + 3px),#000 0);mask:linear-gradient(45deg,#000 calc(50% - 3px),#0000 0 calc(50% + 3px),#000 0);background:linear-gradient(90deg,transparent 35%,#fff 50%,transparent 65%) 0 0/250% 100%,linear-gradient(90deg,var(--red) 50%,#5b87c7 50%);animation:light 2.8s linear infinite}
+.tg-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 16px}
+.tg-chips button{border:2px solid #fff;background:none;color:#fff;border-radius:30px;padding:10px 22px;font-weight:700;cursor:pointer;transition:.25s}
+.tg-chips button.on,.tg-chips button:hover{background:#fff;color:#121142}
+.tg-row{display:flex;overflow-x:auto;scrollbar-width:none;padding:34px 0 44px;cursor:grab;user-select:none;text-align:center}
+.tg-row::-webkit-scrollbar{display:none}.tg-row:active{cursor:grabbing}
+.tg-card{flex:0 0 260px;margin-right:24px;background:#fff;color:#121142;border-radius:22px;padding:30px 20px;border-bottom:6px solid #e31b23;transition:translate .3s,box-shadow .3s;animation:tgIn .6s var(--d) backwards}
+@keyframes tgIn{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.tg-card:hover{translate:0 -8px;box-shadow:0 18px 34px #0006}
+.tg-card h3{margin:14px 0 4px;font-size:18px;color:#121142}.tg-card p{margin:0;color:#121142}.tg-card em{display:block;margin:10px 0 16px;color:#14803c;font-size:13px;font-weight:700}
+.tg-card button{background:#121142;color:#fff;border:0;border-radius:30px;padding:10px 20px;font-weight:700;cursor:pointer;transition:background .25s}
+.tg-card button:hover{background:#e31b23}.tg-card button span{display:inline-block;transition:translate .25s}.tg-card button:hover span{translate:4px 0}
+.tg-face{width:76px;height:76px;border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;background:#121142;color:#fff;font-weight:800;font-size:22px;border:3px solid #e31b23}
+.big-face{width:110px;height:110px;font-size:32px}
+.tg-modal{border:0;padding:0;border-radius:24px;width:min(720px,92vw);max-height:90vh;background:#fff;color:#121142;text-align:left}
+.tg-modal[open]{animation:tgPop .4s cubic-bezier(.22,1,.36,1)}.tg-modal::backdrop{background:#0b0b2bcc;backdrop-filter:blur(5px)}
+@keyframes tgPop{from{opacity:0;transform:translateY(30px) scale(.95)}}
+.tg-detail{padding:36px clamp(20px,5vw,44px)}.tg-title{font-size:clamp(26px,4vw,36px);margin:0 40px 22px 0}
+.tg-x{position:absolute;top:14px;right:18px;border:0;background:none;font-size:32px;color:#121142;cursor:pointer}
+.tg-who{display:flex;align-items:center;gap:20px;font-size:20px}
+.tg-line{height:3px;margin:22px 0;background:linear-gradient(90deg,transparent 35%,#ffd9db 50%,transparent 65%) 0 0/250% 100%,#e31b23;animation:light 2.4s linear infinite}
+.tg-detail dl{display:grid;grid-template-columns:80px 1fr;gap:12px;margin:22px 0}.tg-detail dt{font-weight:800}.tg-detail dd{margin:0}
+.tg-detail dd span{display:inline-block;background:#eef0f8;border-radius:20px;padding:4px 14px;margin:0 8px 8px 0}
+@media(prefers-reduced-motion:reduce){.tg-card,.tg-modal[open],.tg-line,.work2 #hw-root .tg h2::after{animation:none!important}}
+.tg-modal{margin:auto;position:fixed;inset:0;height:fit-content}
+/* Locked Talent Grid */
+#hw-root .tg.locked{position:relative}
+.tg.locked .tg-body{filter:blur(9px);opacity:.45;pointer-events:none;user-select:none}
+.tg-lock{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;color:#fff;background:#10186466}
+.tg-lock p{margin:0;color:#fff}.tg-lock strong{background:#e31b23;border-radius:30px;padding:10px 28px;font-size:18px;animation:soon 2.4s infinite}
+@keyframes soon{0%{box-shadow:0 0 0 0 #e31b23aa}70%,100%{box-shadow:0 0 0 16px #e31b2300}}
+@media(prefers-reduced-motion:reduce){.tg-lock strong{animation:none}}
