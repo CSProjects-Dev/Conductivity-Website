@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Team - Conductivity Career & HR Solutions</title>
+ <link rel="icon" type="image/png" href="images/conductivity.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shell.css">
+<style>
+/* ===== Team page: connected team (shares fonts, header and buttons with the blog page) ===== */
+.tm h2{font-size:clamp(32px,3.8vw,52px);line-height:1.08}
+
+/* banner: still photo behind the title */
+.tm .bp-hero::before{animation:none}
+.tm .bp-hero h1{padding-top:52px}
+.tm .bp-hero p{margin-bottom:54px;font-size:18px}
+
+/* page background: photos in soft grey under a light cover, changing slowly */
+.tm{position:relative;isolation:isolate;display:flow-root;overflow:clip!important;background:#f5f7fd}
+.tm-photo{position:absolute;z-index:-1;inset:0}
+.tm-photo>div{position:sticky;top:0;overflow:hidden;height:100vh}
+.tm-photo i{position:absolute;inset:0;background:var(--img) center/cover;filter:grayscale(1);opacity:0;animation:tmPhoto 27s var(--w) infinite both}
+.tm-photo i:first-child{opacity:1}
+.tm-photo>div::after{content:"";position:absolute;inset:0;background:#f5f7fd;opacity:.87} /* lower .87 = photos show more */
+@keyframes tmPhoto{0%{opacity:0;transform:scale(1)}7%,33%{opacity:1}42%,100%{opacity:0;transform:scale(1.12)}}
+
+/* founder and team share one area, so the lines can run between them */
+.tm-net{position:relative;isolation:isolate;max-width:1228px;margin:auto;padding:64px 24px 80px}
+.tm-boss{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);border-radius:28px;background:#fff;box-shadow:0 26px 64px #12114229}
+.tm-boss.reveal{transform:translateY(60px)}
+.tm-boss.reveal.show{transform:none;transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.tm-red{position:relative;overflow:hidden;min-height:390px;border-radius:28px 0 0 28px;background:var(--red);clip-path:polygon(0 0,0 0,-30% 100%,-30% 100%)}
+.show .tm-red{clip-path:polygon(0 0,130% 0,100% 100%,-30% 100%);transition:clip-path 1.1s .25s cubic-bezier(.7,0,.15,1)}
+.tm-red::before{content:"";position:absolute;left:50%;bottom:-34%;width:112%;aspect-ratio:1;border-radius:50%;background:#ffffff26;translate:-50% 0}
+.tm-red::after{content:"";position:absolute;inset:-24px;background:radial-gradient(#ffffff4d 2px,transparent 2.5px) 0 0/20px 20px;-webkit-mask:linear-gradient(160deg,#000,transparent 55%);mask:linear-gradient(160deg,#000,transparent 55%);animation:bpDots 6s linear infinite}
+.tm-red svg{position:absolute;z-index:1;left:50%;bottom:0;width:86%;height:94%;transform:translate(-50%,102%)}
+.show .tm-red svg{transform:translate(-50%,0);transition:transform 1s .75s cubic-bezier(.2,.8,.2,1)}
+.tm img{position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.tm-words{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:46px 54px}
+.tm-words>*{opacity:0;translate:80px 0}
+.show .tm-words>*{opacity:1;translate:0 0;transition:opacity .6s,translate .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k)*.1s + .4s)}
+.tm-words .bp-tag{background:var(--navy)}
+.tm-words h2{margin:16px 0 6px}
+.tm-role{font-weight:700;color:#c8141c}
+.tm-words .tm-role{font-size:19px}
+.tm-bio{max-width:52ch;margin:16px 0 26px;font-size:18px;line-height:1.65;color:#3d3f5c}
+.tm-soc{display:flex;flex-wrap:wrap;gap:10px}
+.tm-soc a{display:flex;align-items:center;gap:10px;padding:12px 22px;border-radius:30px;font-size:15px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(110deg,var(--red) 0 50%,var(--navy) 50% 100%) right center/240% 100%;transition:background-position .45s,color .3s,translate .3s}
+.tm-soc a:is(:hover,:focus-visible){background-position:left center;color:#fff;translate:0 -4px}
+
+/* lines: drawn by scrolling, then red pulses keep running along them */
+.tm-lines{position:absolute;z-index:-1;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke-width:4;stroke-linecap:round}
+.tm-lines .base{stroke:#a9aec2}
+.tm-lines .draw{stroke:var(--navy)}
+.tm-lines .beat{stroke:#ff4a52;stroke-width:5;stroke-dasharray:20 200;opacity:0;transition:opacity .5s;animation:tmBeat 2.6s linear infinite}
+.tm-lines .beat.live{opacity:1}
+@keyframes tmBeat{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}
+.tm-hub{position:absolute;z-index:1;width:24px;height:24px;margin:-12px;border:4px solid #fff;border-radius:50%;background:var(--red);box-shadow:0 4px 12px #12114240;scale:0;transition:scale .5s cubic-bezier(.3,1.8,.5,1)}
+.tm-hub.lit{scale:1}
+.tm-hub::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:50%;background:var(--red);animation:rgPing 2.2s ease-out infinite}
+
+/* cards: pale until the line reaches them, then they switch on */
+.tm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 28px;margin-top:136px;perspective:1800px}
+.tm-card{position:relative;border-radius:24px;background:#fff;box-shadow:0 12px 34px #1211421f}
+.tm-card.reveal{transform:translateY(70px)}
+.tm-card.reveal.show{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .7s,transform .5s ease-out,translate .45s cubic-bezier(.3,1.5,.5,1),box-shadow .45s}
+.tm-card::before{content:"";position:absolute;z-index:3;left:50%;top:0;box-sizing:border-box;width:28px;height:28px;margin:-14px;border:4px solid #fff;border-radius:50%;background:var(--red);box-shadow:0 3px 10px #12114240;scale:0;transition:scale .5s cubic-bezier(.3,1.8,.5,1)}
+.tm-card.lit::before{scale:1}
+.tm-top{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:center;align-items:flex-end;height:244px;border-radius:24px 24px 0 0;background:#d3d6df}
+.tm-top::before,.tm-top::after{content:"";position:absolute;z-index:-1;inset:0;transition:clip-path .9s cubic-bezier(.6,0,.15,1)}
+.tm-top::before{background:radial-gradient(#ffffff2e 2px,transparent 2.5px) 0 0/20px 20px,var(--navy);clip-path:circle(0 at 50% 0)}
+.lit .tm-top::before{clip-path:circle(130% at 50% 0)}
+.tm-top::after{background:radial-gradient(#ffffff40 2px,transparent 2.5px) 0 0/20px 20px,var(--red);clip-path:circle(0 at 50% 100%);transition-duration:.6s}
+.tm-card:hover .tm-top::after{clip-path:circle(130% at 50% 100%)}
+.tm-arch{position:relative;overflow:hidden;width:218px;height:218px;border-radius:218px 218px 0 0;background:linear-gradient(#f3f5fd,#d3daf3)}
+.tm-arch svg{position:absolute;left:50%;bottom:0;width:184px;height:202px;translate:-50% 0}
+.tm-txt{padding:26px 28px 30px}
+.tm-txt h3{font-size:25px;line-height:1.2}
+.tm-txt .tm-role{margin:5px 0 12px;font-size:17px}
+.tm-txt p{font-size:16px;line-height:1.6;color:#3d3f5c}
+.tm-txt .tm-role{color:#c8141c}
+.tm-txt h3::after{content:"";display:block;width:0;height:3px;margin-top:6px;border-radius:3px;background:var(--red);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.tm-card:hover h3::after{width:64px}
+.tm-card:hover{translate:0 -12px;box-shadow:0 30px 54px #12114240}
+
+/* closing panel */
+.tm-end{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:26px 48px;margin:24px 16px 56px;padding:52px max(6%,calc(50% - 560px));border-radius:26px;background:#fff;box-shadow:0 16px 44px #1211421a}
+.tm-end::before{content:"";position:absolute;z-index:-1;inset:-40px;background:radial-gradient(#e31b2359 2px,transparent 2.5px) 0 0/20px 20px;-webkit-mask:linear-gradient(100deg,transparent 40%,#000);mask:linear-gradient(100deg,transparent 40%,#000);opacity:.55;animation:bpDots 6s linear infinite}
+.tm-end p{margin-top:10px;font-size:18px;line-height:1.6;color:#3d3f5c}
+.tm-end .bp-btn{padding:18px 34px;font-size:16px;background-image:linear-gradient(110deg,var(--red) 0 50%,var(--navy) 50% 100%)}
+.tm-end .bp-btn:is(:hover,:focus-visible){color:#fff}
+
+@media(max-width:1000px){.tm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tm-words{padding:36px}}
+@media(max-width:760px){
+  .tm-boss{grid-template-columns:minmax(0,1fr)}
+  .tm-red{min-height:330px;border-radius:24px 24px 0 0}
+  .tm-red svg{width:300px}
+  .tm-words{padding:32px 24px 38px}
+}
+@media(max-width:640px){
+  .tm-air i{--d:460px!important}
+  .tm .bp-hero h1{padding-top:36px}.tm .bp-hero p{margin-bottom:38px;font-size:16px}
+  .tm-net{padding:32px 16px 52px}
+  .tm-grid{grid-template-columns:minmax(0,1fr);gap:56px;margin-top:92px}
+  .tm-bio{font-size:16px}
+  .tm-end{margin:0 12px 40px;padding:40px 22px}
+}
+</style>
+</head>
+<body>
+<header id="nav">
+  <a href="index.html" class="logo">
+    <img src="images/logo.png" alt="Conductivity"></a>
+<button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+<nav id="menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="services.html">Services</a>
+  <a href="Edu-Directory.html">Education Directory</a>
+  <a href="how-we-work.html">How We Work</a>
+  <a href="contact.html" class="btn red">Contact Us</a>
+</nav></header>
+<main class="bp tm">
+<!-- Dummy portraits: each shows until a real photo is saved in images/team/ -->
+<svg width="0" height="0" aria-hidden="true" style="position: absolute">
+<defs>
+<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a5fb4"></stop><stop offset="1" stop-color="#121142"></stop></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f96d6"></stop><stop offset="1" stop-color="#3a3d8c"></stop></linearGradient>
+</defs>
+<symbol id="man" viewBox="0 0 200 220" preserveAspectRatio="xMidYMax meet"><path d="M8 222c0-54 32-72 72-82v-24h40v24c40 10 72 28 72 82z" fill="url(#g1)"></path><path d="M80 126c10 12 30 12 40 0v18c-8 12-32 12-40 0z" fill="#121142" opacity=".35"></path><path d="M62 74c0-32 16-48 38-48s38 16 38 48c0 34-16 58-38 58s-38-24-38-58z" fill="url(#g2)"></path><path d="M60 76c-6-40 14-60 42-60s46 18 38 60c-3-16-8-24-16-28-18 6-34 4-48-2-10 6-14 16-16 30z" fill="#121142"></path></symbol>
+<symbol id="woman" viewBox="0 0 200 220" preserveAspectRatio="xMidYMax meet"><path d="M50 170c8-28 0-60 2-90 2-42 22-62 48-62s46 20 48 62c2 30-6 62 2 90z" fill="#121142"></path><path d="M8 222c0-54 32-72 72-82v-24h40v24c40 10 72 28 72 82z" fill="url(#g1)"></path><path d="M64 78c0-32 14-46 36-46s36 14 36 46c0 32-14 54-36 54s-36-22-36-54z" fill="url(#g2)"></path><path d="M62 82c-2-34 14-54 40-54s38 20 36 54c-10-10-20-20-26-32-12 16-34 20-50 32z" fill="#121142"></path></symbol>
+</svg>
+<div class="tm-photo" aria-hidden="true"><div>
+  <i style="--img:url('images/img%201.jpg');--w:-3s"></i>
+  <i style="--img:url('images/img%203.jpg');--w:6s"></i>
+  <i style="--img:url('images/img%204.jpg');--w:15s"></i>
+</div></div>
+<section class="bp-hero">
+  <h1>Meet our team</h1>
+  <p>The people who connect talent with opportunity.</p>
+</section>
+
+<div class="tm-bg">
+<section class="tm-net">
+  <svg class="tm-lines" aria-hidden="true"></svg>
+  <span class="tm-hub" aria-hidden="true"></span>
+  <article class="tm-boss reveal">
+    <div class="tm-red"><svg aria-hidden="true"><use href="#man"/></svg><img src="images/team/faizan.jpg" alt="Mirza Faizan Baig" onerror="this.remove()"></div>
+    <div class="tm-words">
+      <span class="bp-tag" style="--k:0">Founder</span>
+      <h2 style="--k:1">Mirza Faizan Baig</h2>
+      <p class="tm-role" style="--k:2">Career Consultant and HR Consultant</p>
+      <p class="tm-bio" style="--k:3">Faizan founded Conductivity Career &amp; HR Solutions. He brings more than 17 years of HR experience and a passion for career development.</p>
+      <div class="tm-soc" style="--k:4"><a href="https://www.linkedin.com/in/mirza-faizan-baig-878b077/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a><a href="https://www.facebook.com/mirzafaizanbaig" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i>Facebook</a><a href="https://twitter.com/faizanbaig_" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i>X</a></div>
+    </div>
+  </article>
+  <div class="tm-grid">
+    <article class="tm-card reveal">
+      <div class="tm-top"><div class="tm-arch"><svg aria-hidden="true"><use href="#woman"/></svg><img src="images/team/sadaf.jpg" alt="Sadaf Faizan" onerror="this.remove()"></div></div>
+      <div class="tm-txt"><h3>Sadaf Faizan</h3><p class="tm-role">Senior Female Counsellor</p><p>Sadaf has worked in education, from kindergarten to bachelor’s level. She offers private guidance to parents and children.</p></div>
+    </article>
+    <article class="tm-card reveal">
+      <div class="tm-top"><div class="tm-arch"><svg aria-hidden="true"><use href="#man"/></svg><img src="images/team/farrukh.jpg" alt="Farrukh Hassan" onerror="this.remove()"></div></div>
+      <div class="tm-txt"><h3>Farrukh Hassan</h3><p class="tm-role">Education Researcher</p><p>Farrukh is a senior professional in educational research, content creation, training and strategy.</p></div>
+    </article>
+    <article class="tm-card reveal">
+      <div class="tm-top"><div class="tm-arch"><svg aria-hidden="true"><use href="#man"/></svg><img src="images/team/saqib.jpg" alt="Syed Saqib Hussain" onerror="this.remove()"></div></div>
+      <div class="tm-txt"><h3>Syed Saqib Hussain</h3><p class="tm-role">Head of Recruitment</p><p>Saqib leads recruitment. He also looks after marketing, training and development, and coordination.</p></div>
+    </article>
+    <article class="tm-card reveal">
+      <div class="tm-top"><div class="tm-arch"><svg aria-hidden="true"><use href="#man"/></svg><img src="images/team/adnan.jpg" alt="Syed Adnan Raza" onerror="this.remove()"></div></div>
+      <div class="tm-txt"><h3>Syed Adnan Raza</h3><p class="tm-role">Sales Administrator</p><p>Adnan runs sales for our HR services and manages the office. He brings experience from Pakistan and Denmark.</p></div>
+    </article>
+    <article class="tm-card reveal">
+      <div class="tm-top"><div class="tm-arch"><svg aria-hidden="true"><use href="#man"/></svg><img src="images/team/asad.jpg" alt="Syed Muhammad Asad" onerror="this.remove()"></div></div>
+      <div class="tm-txt"><h3>Syed Muhammad Asad</h3><p class="tm-role">Events Supervisor</p><p>Asad plans our events and logistics. He is also known in Pakistan for his archery events and competitions.</p></div>
+    </article>
+    <article class="tm-card reveal">
+      <div class="tm-top"><div class="tm-arch"><svg aria-hidden="true"><use href="#woman"/></svg><img src="images/team/wafa.jpg" alt="Wafa Fazal" onerror="this.remove()"></div></div>
+      <div class="tm-txt"><h3>Wafa Fazal</h3><p class="tm-role">Academic and Back-office Coordinator</p><p>Wafa coordinates the back office and helps the team prepare books, academic content and presentations.</p></div>
+    </article>
+  </div>
+</section>
+</div>
+
+<section class="tm-end">
+  <div><h2>Talk to our <em>team</em></h2><p>Tell us what you need, and the right person will get back to you.</p></div>
+  <a href="contact.html" class="bp-btn">Contact us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+</section>
+</main>
+<footer class="site">
+  <div class="cols">
+    <div>
+      <span class="chip"><img src="images/logo.png" onerror="this.onerror=null;this.src='images/logo.png'" alt="Conductivity"></span>
+      <p>Connecting talent. Creating opportunity.</p>
+      <div class="social">
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="index.html#solutions">Solutions</a>
+      <a href="how-we-work.html">How We Work</a>
+      <a href="Edu-Directory.html">Education Directory</a>
+          </div>
+    <div>
+      <h4>Services</h4>
+      <a href="services.html">HR Solutions</a>
+      <a href="services.html">Tech / Info</a>
+      <a href="services.html">Leadership</a>
+      <a href="services.html">EOR / PEO / ODE Training</a>
+      <a href="services.html">Training &amp; Development</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><i class="fa-solid fa-location-dot"></i> B-65, Block 2. Gulshan-e-Iqbal, Karachi, Pakistan.</p>
+      <a href="mailto:info@example.com"><i class="fa-solid fa-envelope"></i> info@example.com</a>
+      <p><i class="fa-solid fa-phone"></i> +92 21 34800809, +92 21 34832777 </p>
+      <p><i class="fa-solid fa-clock"></i> Office hours: add here</p>
+    </div>
+  </div>
+  <div class="legal">
+    <span>© <span id="year">2026</span> Conductivity. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></span>
+  </div>
+</footer>
+<div id="progress"></div><a href="#" id="top" aria-label="Back to top">↑</a>
+<script src="shell.js"></script>
+<script src="script.js"></script>
+<script>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const net = document.querySelector('.tm-net'), svg = net.querySelector('.tm-lines'), hub = net.querySelector('.tm-hub');
+  const boss = net.querySelector('.tm-boss'), grid = net.querySelector('.tm-grid'), cards = [...grid.children];
+  let cols = [], start = 0, end = 1, bus = 0, now = 0;
+
+  // Lines are measured from the real cards, so they fit every screen size
+  const build = () => {
+    const w = net.clientWidth, h = net.clientHeight, mid = boss.offsetLeft + boss.offsetWidth / 2;
+    const y = c => grid.offsetTop - (grid.offsetParent === net ? 0 : net.offsetTop) + c.offsetTop - (c.offsetParent === grid ? 0 : grid.offsetTop);
+    const x = c => c.offsetLeft + (c.offsetParent === grid ? grid.offsetLeft : 0) + c.offsetWidth / 2;
+    start = boss.offsetTop + boss.offsetHeight;
+    const first = y(cards[0]);
+    bus = start + (first - start) * .5;
+    const byX = new Map();
+    cards.forEach(c => { const k = Math.round(x(c)); byX.set(k, [...(byX.get(k) || []), c]); });
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.innerHTML = '';
+    cols = [...byX].map(([cx, list]) => {
+      const last = y(list[list.length - 1]), side = Math.sign(cx - mid), r = Math.min(24, Math.abs(cx - mid) / 2);
+      const d = Math.abs(cx - mid) < 2 ? `M${mid} ${start}V${last}`
+        : `M${mid} ${start}V${bus - r}Q${mid} ${bus} ${mid + side * r} ${bus}H${cx - side * r}Q${cx} ${bus} ${cx} ${bus + r}V${last}`;
+      const add = (name, path) => {
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('class', name); p.setAttribute('d', path); svg.append(p); return p;
+      };
+      add('base', d);
+      const draw = add('draw', d);
+      const len = draw.getTotalLength();
+      draw.style.strokeDasharray = `${len} ${len + 10}`;
+      end = last;
+      // one pulse per stretch of line, so it starts as soon as that card is connected
+      return { draw, len, last, list: list.map((c, n) => ({ c, at: len - (last - y(c)),
+        beat: add('beat', n ? `M${cx} ${y(list[n - 1])}V${y(c)}` : d.slice(0, d.lastIndexOf('V')) + 'V' + y(c)) })) };
+    });
+    end = Math.max(...cols.map(c => c.last));
+    hub.style.left = mid + 'px';
+    hub.style.top = bus + 'px';
+  };
+
+  const frame = () => {
+    const line = innerHeight * .74 - net.getBoundingClientRect().top; // the line is drawn down to this height
+    const t = Math.min(1, Math.max(0, (line - start) / (end - start)));
+    now = still ? 1 : now + (t - now) * .09;
+    if (Math.abs(t - now) < .0005) now = t;
+    hub.classList.toggle('lit', now * (end - start) > bus - start);
+    cols.forEach(k => {
+      const done = k.len * now;
+      k.draw.style.strokeDashoffset = k.len - done;
+      k.draw.style.opacity = done > 1 ? 1 : 0;
+      k.list.forEach(({ c, at, beat }) => {
+        c.classList.toggle('lit', done >= at - 2);
+        beat.classList.toggle('live', done >= at - 2 && !still);
+      });
+    });
+    requestAnimationFrame(frame);
+  };
+  new ResizeObserver(build).observe(net);
+  document.fonts.ready.then(build);
+  build();
+  frame();
+
+  // Cards tilt towards the mouse
+  if (!still) cards.forEach(c => {
+    c.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - .5) * 10}deg`);
+      c.style.setProperty('--rx', `${(.5 - (e.clientY - r.top) / r.height) * 8}deg`);
+    });
+    c.addEventListener('pointerleave', () => { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
+  });
+})();
+</script>
+</body></html>

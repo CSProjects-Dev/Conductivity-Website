@@ -1,0 +1,80 @@
+/* Makes the Education Directory match the other pages */
+:root{--brand:#121142;--accent:#e31b23;--accent-2:#c4141b;--surface:#f3f4f9}
+body,button,input,select,textarea,.card-name,.uni-card-name,h3,h4,.mt-title{font-family:var(--sans)!important}
+h1,h2{font-family:var(--serif)!important}
+#menu a,footer.site a{line-height:normal}
+
+/* Same page banner as About, Services and Contact */
+main.page{display:block;padding-top:var(--head);background:var(--surface)}
+.page-banner{margin:16px 16px 0;padding:70px 6%;border-radius:26px;text-align:center;color:#fff;background:linear-gradient(#121142d9,#121142d9),var(--img) center/cover #121142;animation:dirIn .8s both}
+.page-banner h1{font-size:clamp(34px,5vw,60px);line-height:1.2;margin:0 0 10px}
+.page-banner p{margin:0}
+@keyframes dirIn{from{opacity:0;transform:translateY(40px)}}
+
+/* Same section headings */
+.dir-intro{text-align:center;padding:70px 6% 36px}
+.dir-intro h2,.guide-head h2,main>section h2{font-size:clamp(28px,3.6vw,46px)!important;line-height:1.25;color:var(--brand)}
+.dir-intro h2 em{font-style:normal;color:var(--accent)}
+.dir-intro h2::after,.guide-head h2::after,main>section:not(.dir-intro):not(.guide) h2::after{content:"";display:block;width:100%;height:8px;margin:14px auto 0;border-radius:0;background:linear-gradient(45deg,var(--accent) calc(50% - 3px),transparent calc(50% - 3px) calc(50% + 3px),#040364 calc(50% + 3px));}
+.dir-intro>p{margin:16px auto 32px;max-width:62ch;line-height:1.8}
+
+/* Same white cards with a red base line */
+.dir-intro .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:900px;margin:0 auto;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none}
+.dir-intro .hero-stat{padding:24px 12px;border:0;border-bottom:5px solid var(--accent);border-radius:20px;background:#fff;box-shadow:0 12px 30px #1211421a;transition:transform .3s}
+.dir-intro .hero-stat:hover{transform:translateY(-8px)}
+.dir-intro .hero-stat strong{display:block;font:800 40px var(--sans);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em;color:var(--brand)}
+.dir-intro .hero-stat span{font-size:12px;font-weight:700;color:#626477}
+.main-tabs{margin:0 auto!important}
+.main-tab,.card,.uni-card,.guide-card,.filter-panel{border-radius:20px!important;box-shadow:0 12px 30px #1211421a!important}
+.main-tab,.card,.uni-card,.guide-card{border-bottom:5px solid var(--accent)!important}
+.main-tab.active{background:var(--brand)!important}
+.main-tab.active .mt-title,.main-tab.active .mt-sub{color:#fff!important}
+.card:hover,.uni-card:hover,.guide-card:hover,.main-tab:hover{transform:translateY(-8px);box-shadow:0 24px 44px #12114233!important}
+.filter-btns .btn{border-radius:40px!important}
+.sub-tab{border-radius:40px!important}
+.guide{background:var(--surface)}
+main{padding-bottom:64px!important}
+@media(max-width:600px){.page-banner{margin:10px 10px 0;padding:44px 6%}.dir-intro{padding:48px 5% 28px}.dir-intro .hero-stats{gap:10px}.dir-intro .hero-stat strong{font-size:26px}}
+
+/* Parent & Student Reviews button (under the guide heading) */
+.guide-head p{margin-top:0}
+
+/* Navbar exactly like index.html */
+header#nav{line-height:normal;color:#121142;-webkit-font-smoothing:auto}
+#menu a.btn{border:2px solid transparent;transition:transform .25s,box-shadow .25s,background .25s}
+#menu a.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px #12114233}
+
+/* ===== Navbar: same as the home page ===== */
+#nav,#nav *{line-height:normal;box-sizing:border-box}
+#menu a.btn{font:700 14px var(--sans)!important;border:2px solid transparent;border-radius:40px;box-shadow:none}
+#menu a.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px #12114233}
+
+/* ===== Digits ===== */
+.dir-intro .hero-stat strong,.fee-line .val,.fp-value,.um-fee-table td,.card-contact,.uni-card-meta,.meta-bar strong,.guide-card .num,#sFee{font-family:'Sora',var(--sans)!important;font-variant-numeric:lining-nums tabular-nums}
+.dir-intro .hero-stat strong{font-size:38px;font-weight:700;letter-spacing:-.02em}
+
+/* ===== Reviews button, under the Guide heading ===== */
+.rv-cta{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:16px 34px;border-radius:40px;color:#fff;font-weight:800;text-decoration:none;
+    background:linear-gradient(110deg,#121142 0 50%, #e31b23 50% 100%);background-size:220% 100%;background-position:left;box-shadow:0 12px 26px #e31b2355;transition:background-position .55s ease,transform .35s ease,box-shadow .35s ease}
+.rv-cta .star{color:#ffd166;transition:transform .6s ease}
+.rv-cta .arrow{transition:transform .35s ease}
+.rv-cta:hover,.rv-cta:focus-visible{background-position:right;transform:translateY(-4px);box-shadow:0 0 0 4px #ffd16699,0 18px 34px #12114255}
+.rv-cta:hover .star{transform:rotate(360deg) scale(1.35)}
+.rv-cta:hover .arrow{transform:translateX(7px)}
+
+/* ===== Cards: grey at the top, red at the bottom ===== */
+.card,.uni-card,.guide-card{background:linear-gradient(180deg,#dfe1e8 0%,#f5f3f5 48%,#ffc7cb 100%)!important}
+.uni-card-head{background:transparent!important}
+.uni-card-head::before,.uni-card-head::after{display:none}
+.uni-card-name{color:var(--brand)!important}
+.uni-card-meta{color:#3f4256!important}
+.fee-box,.uni-fee-preview{background:#ffffffb8!important;border-color:#ffffff}
+.card-desc,.card-loc,.card-contact,.fee-line .lbl,.guide-card p{color:#3b3e52!important}
+.card-link{color:#9d0b12!important}
+
+/* ===== Gentle, smooth hover: the card lifts, pictures stay still ===== */
+.card,.uni-card,.guide-card,.main-tab,.dir-intro .hero-stat,.guide-card.directory-reveal.is-visible{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s ease,opacity .7s ease!important}
+.card:hover,.uni-card:hover,.guide-card:hover,.main-tab:hover,.dir-intro .hero-stat:hover,.guide-card.directory-reveal.is-visible:hover{transform:translateY(-4px)!important;box-shadow:0 14px 30px #e31b2352!important}
+.card::after,.uni-card::after,.guide-card::after,.hero-stat::after{display:none!important}
+.mt-thumb,.main-tab:hover .mt-thumb,.guide-img,.guide-card:hover .guide-img{transform:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.card:hover,.uni-card:hover,.guide-card:hover,.main-tab:hover,.rv-cta:hover{transform:none!important}}
