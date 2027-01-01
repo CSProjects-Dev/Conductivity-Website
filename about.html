@@ -30,24 +30,6 @@
 .d-hero .d-glow{background:radial-gradient(34% 56% at 10% 90%,#e31b23d9,#e31b2340 50%,transparent),radial-gradient(38% 60% at 94% 10%,#3b3bb8b3,transparent)}
 .d-hero h1{font-size:clamp(66px,11vw,170px);line-height:1.1;animation:bpUp 1s both}
 .d-hero p{margin-top:26px;padding:13px 26px;border:1px solid #ffffff4d;border-radius:50px;background:#ffffff1a;backdrop-filter:blur(12px);font-size:18px;animation:bpUp 1s .2s both}
-.d-way{position:relative;isolation:isolate;overflow:hidden;padding:100px 0 90px}
-.d-way .d-glow{background:radial-gradient(40% 26% at 100% 30%,#3b3bb880,transparent),radial-gradient(36% 24% at 0 72%,#e31b2380,transparent)}
-.d-way h2{margin:0 auto 70px;font-size:clamp(42px,5.6vw,84px);text-align:center;line-height:1.2}
-.d-line{position:relative;width:min(1120px,90%);margin:auto}
-.d-line::before,.d-line::after{content:"";position:absolute;left:calc(50% - 1.5px);top:0;width:3px;height:100%;border-radius:3px;background:#ffffff26}
-.d-line::after{background:linear-gradient(#ff2f3800,#ff2f38 160px);transform:scaleY(var(--p,0));transform-origin:top;box-shadow:0 0 18px #ff2f38}
-.d-line article{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:120px;padding:22px 0}
-.d-line article::before{content:"";position:absolute;z-index:1;left:calc(50% - 11px);top:calc(50% - 11px);width:22px;height:22px;border:4px solid #4a4a8c;border-radius:50%;background:#07071d;transition:.4s}
-.d-line .lit::before{border-color:#fff;background:#ff2f38;box-shadow:0 0 0 9px #ff2f3840}
-.d-line h3{font:800 clamp(64px,8.6vw,126px)/1 'Outfit',var(--sans)!important;letter-spacing:-.05em!important;text-align:right;color:#ffffff2b;transition:color .6s}
-.d-line .lit h3{color:#fff}
-.d-line article:nth-child(even) h3{order:2;text-align:left}
-.d-line ul{display:grid;gap:18px;padding:28px 30px;border:1px solid #ffffff33;border-radius:24px;background:#ffffff14;backdrop-filter:blur(14px);opacity:.35;translate:50px 0;transition:opacity .6s,translate .8s cubic-bezier(.2,.8,.2,1),background .35s}
-.d-line article:nth-child(even) ul{translate:-50px 0}
-.d-line .lit ul{opacity:1;translate:0 0!important}
-.d-line .lit ul:hover{background:var(--red)}
-.d-line li{display:flex;align-items:center;gap:16px;font-size:18px;font-weight:600;line-height:1.45}
-.d-line li i{flex:0 0 44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#fff;color:var(--red);font-size:17px}
 .pg .ab-aim{padding:60px max(6%,calc(50% - 560px)) 130px;text-align:center}
 .pg .ab-aim blockquote{font:700 clamp(28px,3.9vw,58px)/1.28 'Plus Jakarta Sans',var(--sans);letter-spacing:-.035em}
 .pg .ab-aim em{color:#ff4a52}
@@ -56,12 +38,6 @@
 .pg .ab-acts .bp-btn+.bp-btn{background-image:linear-gradient(110deg,#1f1d7d 0 50%,var(--red) 50% 100%)}
 @media(max-width:860px){
   .d-hero{min-height:420px;padding:64px 6%}.d-hero p{font-size:16px}
-  .d-way{padding:56px 0 40px}.d-way h2{margin-bottom:34px}
-  .d-line::before,.d-line::after{left:9px}
-  .d-line article{grid-template-columns:minmax(0,1fr);gap:12px;padding:0 0 40px 46px}
-  .d-line article::before{left:0;top:18px}
-  .d-line article h3{order:0!important;text-align:left}
-  .d-line ul{padding:20px;translate:30px 0!important}.d-line li{font-size:16px}
   .pg .ab-aim{padding-bottom:80px}
 }
 /* our story: the home page hero style on a light background. Two texts slide in one place */
@@ -110,25 +86,18 @@
 
 /* one page: every section has the same frame; dark and light take turns */
 .pg{color:var(--navy);background:#fff}
-.d-hero,.d-way{color:#fff;background:#07071d}
-.d-hero,.d-way,.ax,.pg .ab-aim{margin:16px 16px 0;border:9px solid #23235c;border-radius:34px}
+.d-hero{color:#fff;background:#07071d}
+.d-hero,.ax,.pg .ab-aim{margin:16px 16px 0;border:9px solid #23235c;border-radius:34px}
 .d-hero{min-height:min(620px,calc(100vh - var(--head) - 32px))}
 .pg .d-hero p{background:#fff;color:var(--navy);font-weight:700}
-.d-way{overflow:clip;padding:96px 0 90px}
 .pg .ax,.pg .ab-aim{border-color:#e0e4f6}
-/* journey: the photo of the lit year shows softly behind the line */
-.d-pics{position:absolute;z-index:-2;inset:0}
-.d-pics>div{position:sticky;top:var(--head);height:calc(100vh - var(--head));overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 22% 78%,transparent);mask:linear-gradient(transparent,#000 22% 78%,transparent)}
-.d-pics i{position:absolute;inset:0;background:var(--img) center/cover;opacity:0;scale:1.12;transition:opacity 1s,scale 6s ease-out}
-.d-pics i.on{opacity:.24;scale:1}
-.d-line ul{background:#15144ab3}
 /* aim: light, with the same glow as the story */
 .pg .ab-aim{position:relative;isolation:isolate;overflow:hidden;margin-bottom:16px;padding:100px max(6%,calc(50% - 560px));background:radial-gradient(34% 70% at 100% 100%,#e31b2347,transparent),radial-gradient(38% 80% at 0 0,#3b3bb842,transparent),#f8f9ff}
 .pg .ab-aim em{color:var(--red)}
 .pg .ab-acts .bp-btn:first-child{background-image:linear-gradient(110deg,var(--red) 0 50%,var(--navy) 50% 100%)}
 .pg .ab-acts .bp-btn+.bp-btn{background-image:linear-gradient(110deg,var(--navy) 0 50%,var(--red) 50% 100%)}
-@media(min-width:1600px){.d-hero,.d-way,.pg .ax,.pg .ab-aim{max-width:1800px;margin-inline:auto}}
-@media(max-width:860px){.d-hero,.d-way,.pg .ab-aim{margin:12px 12px 0;border-width:6px;border-radius:28px}.pg .ab-aim{margin-bottom:12px;padding:64px 6%}.d-hero{min-height:400px}.d-way{padding:56px 0 30px}}
+@media(min-width:1600px){.d-hero,.pg .ax,.pg .ab-aim{max-width:1800px;margin-inline:auto}}
+@media(max-width:860px){.d-hero,.pg .ab-aim{margin:12px 12px 0;border-width:6px;border-radius:28px}.pg .ab-aim{margin-bottom:12px;padding:64px 6%}.d-hero{min-height:400px}}
 @media(max-width:700px){
   .ax{margin:12px 12px 0;padding:30px 16px 40px;border-width:6px;border-radius:28px}
   .ax::before{background:radial-gradient(80% 26% at 0 96%,#e31b2366,transparent),radial-gradient(80% 30% at 100% 4%,#3b3bb84d,transparent)}
@@ -142,14 +111,68 @@
   .ax-tag i{width:32px;height:32px;font-size:13px}
   .ax-tag::before{display:none}
 }
-@media(prefers-reduced-motion:reduce){.pg *,.pg ::before,.pg ::after{animation:none!important;transition:none!important}.ab-aim blockquote span{opacity:1}}
+/* journey: the home page slider, one year at a time */
+.ab-way{padding:52px 0 0}
+.ab-way>h2{margin:0 auto 34px;text-align:center}
+.ab .rv{min-height:430px;padding:30px max(5%,calc(50% - 556px)) 24px;gap:20px}
+.ab .rv-slide{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.ab .ab-year{display:flex;margin:0;font-family:var(--serif)!important;font-size:clamp(96px,11vw,160px);line-height:.95;letter-spacing:-.06em!important}
+.ab .rv.in .rv-slide.on .ab-year{opacity:1;translate:none;transition:none}
+.ab-year span{overflow:hidden;padding:0 .03em .04em}
+.ab-year b{display:block;translate:0 105%}
+.rv.in .on>.rv-text .ab-year b{translate:0 0;transition:translate .8s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--n)*.09s + .4s)}
+.ab .rv-list{gap:9px}
+.ab .rv-list li{font-size:16px;padding:12px 16px}
+.ab .rv-list li::before{display:none}
+.ab .rv-list i{flex:0 0 38px;height:38px;display:grid;place-items:center;border-radius:11px;background:var(--red);font-size:15px;transition:background .35s,color .35s,rotate .45s}
+.ab .rv-list li:hover i{background:#fff;color:var(--red);rotate:-8deg}
+.ab-bar{display:flex;align-items:center;gap:18px}
+.ab .rv-nav{flex:1;grid-template-columns:repeat(7,1fr);gap:8px}
+.ab .rv-nav button{justify-content:center;padding:11px 6px;border-radius:13px;font-size:16px;font-weight:800}
+.ab .rv-nav button:hover{transform:translateY(-4px)}
+.ab .rv-ctrl{order:1;gap:8px}
+.ab .rv-ctrl button{width:42px;height:42px;font-size:14px}
+.ab .rv-time{height:4px}
+
+.ab-way{padding:84px 0 0}
+.pg{display:flow-root}
+.pg .ab-way>h2{font-size:clamp(42px,5.6vw,84px);line-height:1.2}
+@media(min-width:1600px){.ab .rv{max-width:1800px;margin-inline:auto}}
+/* bigger journey card: change 720px to make it taller or shorter */
+@media(min-width:901px){
+  .ab .rv{min-height:clamp(560px,calc(100vh - var(--head) - 40px),720px);padding:48px max(5%,calc(50% - 660px)) 34px}
+  .ab .rv>:not(.rv-stage){max-width:1320px}
+  .ab .ab-year{font-size:clamp(120px,14vw,230px)}
+  .ab .rv-list{gap:14px}
+  .ab .rv-list li{padding:18px 22px;gap:18px;font-size:clamp(17px,1.25vw,18.5px)}
+  .ab .rv-list i{flex-basis:48px;height:48px;border-radius:14px;font-size:18px}
+  .ab .rv-nav button{padding:16px 6px;font-size:17px}
+  .ab .rv-ctrl button{width:50px;height:50px;font-size:16px}
+}
+.ab .rv{clip-path:inset(0 round 26px);--serif:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif;margin-bottom:0}
+@media(max-width:900px){
+  .ab .rv{min-height:0}
+  .ab .rv-slide{grid-template-columns:minmax(0,1fr);gap:18px}
+  .ab .rv{padding:26px 5% 20px}
+  .ab .rv-slides{min-height:300px}
+  .ab-bar{flex-direction:column;align-items:stretch;gap:14px}
+  .ab .rv-ctrl{order:-1;justify-content:flex-end}
+  .ab .rv-nav{flex:none}
+  .ab .ab-year{font-size:clamp(84px,24vw,140px)}
+  .ab .rv-list li{padding:11px 14px;font-size:15px}
+  .ab .rv-nav{grid-template-columns:repeat(4,1fr);gap:8px}
+  .ab .rv-nav button{padding:11px 6px;font-size:15px}
+}
+@media(max-width:700px){.ab-way{padding-top:56px}}
+@media(max-width:900px){.ab .rv{padding-block:36px 26px}.ab .rv-slides{min-height:390px}}
+@media(prefers-reduced-motion:reduce){.ab-year b{translate:none}.pg *,.pg ::before,.pg ::after{animation:none!important;transition:none!important}.ab-aim blockquote span{opacity:1}}
 </style>
 </head>
 <body>
 <header id="nav"><a href="index.html" class="logo"><img src="images/logo.png" alt="Conductivity"></a>
 <button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
 <nav id="menu"><a href="index.html">Home</a><a href="about.html" class=active aria-current=page>About Us</a><a href="services.html">Services</a><a href="Edu-Directory.html">Education Directory</a><a href="how-we-work.html">How We Work</a><a href="contact.html" class="btn red">Contact Us</a></nav></header>
-<main class="bp pg">
+<main class="bp pg ab">
 <section class="d-hero"><div class="d-glow"></div><h1>About <em>Us</em></h1><p>Our journey since 2014</p></section>
 <section class="ax" aria-label="Our story">
   <div class="ax-tabs"><button type="button" class="on" aria-pressed="true">How it began</button><button type="button" aria-pressed="false">Where we are today</button></div>
@@ -164,8 +187,64 @@
     </article>
   </div>
 </section>
-<section class="d-way"><div class="d-pics" aria-hidden="true"><div><i style="--img:url('images/img%201.jpg')"></i><i style="--img:url('images/img%203.jpg')"></i><i style="--img:url('images/working-img.jpg')"></i><i style="--img:url('images/img%204.jpg')"></i><i style="--img:url('images/industry.jpg')"></i><i style="--img:url('images/aboutus.jpg')"></i><i style="--img:url('images/government.jpg')"></i></div></div><div class="d-glow"></div><h2 class="reveal">Our <em>Journey</em></h2>
-  <div class="d-line"><article><h3>2014</h3><ul><li><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>Conductivity conceived as a career development company</li></ul></article><article><h3>2016</h3><ul><li><i class="fa-solid fa-globe" aria-hidden="true"></i>Got 1st international mobility assignment</li></ul></article><article><h3>2017</h3><ul><li><i class="fa-solid fa-laptop" aria-hidden="true"></i>Bought 1st laptop</li><li><i class="fa-solid fa-file-signature" aria-hidden="true"></i>Registered as a partnership</li></ul></article><article><h3>2018</h3><ul><li><i class="fa-solid fa-house-laptop" aria-hidden="true"></i>Started working from a home office</li></ul></article><article><h3>2019</h3><ul><li><i class="fa-solid fa-headset" aria-hidden="true"></i>Got first client for back office in Covid from KSA</li><li><i class="fa-solid fa-handshake" aria-hidden="true"></i>RC CPAs USA started working with us</li><li><i class="fa-solid fa-building" aria-hidden="true"></i>Shifted to a new office</li></ul></article><article><h3>2024</h3><ul><li><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Made progress in the new office</li></ul></article><article><h3>2025</h3><ul><li><i class="fa-solid fa-city" aria-hidden="true"></i>Opened multiple offices</li></ul></article></div></section>
+<section class="ab-way">
+  <h2 class="reveal">Our <em>Journey</em></h2>
+  <!-- A photo for a year: save it as images/journey/2014.jpg, 2016.jpg ... and it shows by itself -->
+  <div class="rv">
+  <div class="rv-stage" aria-hidden="true">
+    <div class="rv-bg on" style="--img:url('images/journey/2014.jpg') center/cover,url('images/img%201.jpg')"></div>
+    <div class="rv-bg" style="--img:url('images/journey/2016.jpg') center/cover,url('images/img%203.jpg')"></div>
+    <div class="rv-bg" style="--img:url('images/journey/2017.jpg') center/cover,url('images/working-img.jpg')"></div>
+    <div class="rv-bg" style="--img:url('images/journey/2018.jpg') center/cover,url('images/img%204.jpg')"></div>
+    <div class="rv-bg" style="--img:url('images/journey/2019.jpg') center/cover,url('images/industry.jpg')"></div>
+    <div class="rv-bg" style="--img:url('images/journey/2024.jpg') center/cover,url('images/aboutus.jpg')"></div>
+    <div class="rv-bg" style="--img:url('images/journey/2025.jpg') center/cover,url('images/government.jpg')"></div>
+    <div class="rv-wipe"></div>
+  </div>
+  <div class="rv-slides">
+    <article class="rv-slide on">
+      <div class="rv-text"><h3 class="ab-year" aria-label="2014"><span aria-hidden="true"><b style="--n:0">2</b></span><span aria-hidden="true"><b style="--n:1">0</b></span><span aria-hidden="true"><b style="--n:2">1</b></span><span aria-hidden="true"><b style="--n:3">4</b></span></h3></div>
+      <ul class="rv-list"><li><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>Conductivity conceived as a career development company</li></ul>
+    </article>
+    <article class="rv-slide">
+      <div class="rv-text"><h3 class="ab-year" aria-label="2016"><span aria-hidden="true"><b style="--n:0">2</b></span><span aria-hidden="true"><b style="--n:1">0</b></span><span aria-hidden="true"><b style="--n:2">1</b></span><span aria-hidden="true"><b style="--n:3">6</b></span></h3></div>
+      <ul class="rv-list"><li><i class="fa-solid fa-globe" aria-hidden="true"></i>Got 1st international mobility assignment</li></ul>
+    </article>
+    <article class="rv-slide">
+      <div class="rv-text"><h3 class="ab-year" aria-label="2017"><span aria-hidden="true"><b style="--n:0">2</b></span><span aria-hidden="true"><b style="--n:1">0</b></span><span aria-hidden="true"><b style="--n:2">1</b></span><span aria-hidden="true"><b style="--n:3">7</b></span></h3></div>
+      <ul class="rv-list"><li><i class="fa-solid fa-laptop" aria-hidden="true"></i>Bought 1st laptop</li><li><i class="fa-solid fa-file-signature" aria-hidden="true"></i>Registered as a partnership</li></ul>
+    </article>
+    <article class="rv-slide">
+      <div class="rv-text"><h3 class="ab-year" aria-label="2018"><span aria-hidden="true"><b style="--n:0">2</b></span><span aria-hidden="true"><b style="--n:1">0</b></span><span aria-hidden="true"><b style="--n:2">1</b></span><span aria-hidden="true"><b style="--n:3">8</b></span></h3></div>
+      <ul class="rv-list"><li><i class="fa-solid fa-house-laptop" aria-hidden="true"></i>Started working from a home office</li></ul>
+    </article>
+    <article class="rv-slide">
+      <div class="rv-text"><h3 class="ab-year" aria-label="2019"><span aria-hidden="true"><b style="--n:0">2</b></span><span aria-hidden="true"><b style="--n:1">0</b></span><span aria-hidden="true"><b style="--n:2">1</b></span><span aria-hidden="true"><b style="--n:3">9</b></span></h3></div>
+      <ul class="rv-list"><li><i class="fa-solid fa-headset" aria-hidden="true"></i>Got first client for back office in Covid from KSA</li><li><i class="fa-solid fa-handshake" aria-hidden="true"></i>RC CPAs USA started working with us</li><li><i class="fa-solid fa-building" aria-hidden="true"></i>Shifted to a new office</li></ul>
+    </article>
+    <article class="rv-slide">
+      <div class="rv-text"><h3 class="ab-year" aria-label="2024"><span aria-hidden="true"><b style="--n:0">2</b></span><span aria-hidden="true"><b style="--n:1">0</b></span><span aria-hidden="true"><b style="--n:2">2</b></span><span aria-hidden="true"><b style="--n:3">4</b></span></h3></div>
+      <ul class="rv-list"><li><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Made progress in the new office</li></ul>
+    </article>
+    <article class="rv-slide">
+      <div class="rv-text"><h3 class="ab-year" aria-label="2025"><span aria-hidden="true"><b style="--n:0">2</b></span><span aria-hidden="true"><b style="--n:1">0</b></span><span aria-hidden="true"><b style="--n:2">2</b></span><span aria-hidden="true"><b style="--n:3">5</b></span></h3></div>
+      <ul class="rv-list"><li><i class="fa-solid fa-city" aria-hidden="true"></i>Opened multiple offices</li></ul>
+    </article>
+  </div>
+  <div class="ab-bar">
+  <div class="rv-ctrl"><button type="button" data-go="-1" aria-label="Previous year"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><button type="button" class="rv-play" aria-label="Pause slides"><i class="fa-solid fa-pause" aria-hidden="true"></i></button><button type="button" data-go="1" aria-label="Next year"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+  <div class="rv-nav" role="group" aria-label="Choose a year">
+    <button type="button" class="on" aria-pressed="true">2014<b class="rv-time" aria-hidden="true"></b></button>
+    <button type="button" class="" aria-pressed="false">2016<b class="rv-time" aria-hidden="true"></b></button>
+    <button type="button" class="" aria-pressed="false">2017<b class="rv-time" aria-hidden="true"></b></button>
+    <button type="button" class="" aria-pressed="false">2018<b class="rv-time" aria-hidden="true"></b></button>
+    <button type="button" class="" aria-pressed="false">2019<b class="rv-time" aria-hidden="true"></b></button>
+    <button type="button" class="" aria-pressed="false">2024<b class="rv-time" aria-hidden="true"></b></button>
+    <button type="button" class="" aria-pressed="false">2025<b class="rv-time" aria-hidden="true"></b></button>
+  </div>
+  </div>
+  </div>
+</section>
 <section class="ab-aim"><blockquote>Our aim is to develop talent maturity in Pakistan and help the world access, prepare, and sustain top-tier talent through <em>readiness programs and pipeline solutions.</em></blockquote><div class="ab-acts"><a href="team.html" class="bp-btn">Meet our team <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="contact.html" class="bp-btn">Work with us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></section>
 </main>
 <footer class="site">
@@ -232,18 +311,6 @@
     box.classList.toggle('run', e.isIntersecting && !still);
     e.isIntersecting ? run() : clearInterval(timer);
   }, { threshold: .25 }).observe(box);
-})();
-(() => {
-  // the red line follows the scroll and lights each year as it passes
-  const line = document.querySelector('.d-line'), rows = [...line.children], pics = [...document.querySelectorAll('.d-pics i')];
-  const draw = () => {
-    const r = line.getBoundingClientRect(), y = innerHeight * .68;
-    line.style.setProperty('--p', Math.min(1, Math.max(0, (y - r.top) / r.height)));
-    let now = 0;
-    rows.forEach((a, k) => { const b = a.getBoundingClientRect(); const lit = b.top + Math.min(b.height / 2, 90) < y; a.classList.toggle('lit', lit); if (lit) now = k; });
-    pics.forEach((p, k) => p.classList.toggle('on', k === now));
-  };
-  addEventListener('scroll', draw, { passive: true }); addEventListener('resize', draw); draw();
 })();
 (() => {
   // Aim: split the sentence into words, then colour them one by one while scrolling
