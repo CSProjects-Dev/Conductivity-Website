@@ -252,7 +252,7 @@ if ($('roleFlow')) {
 /* Photo slider (About Us page): full background photos that wipe from one to
    the next. Move with the buttons, the arrows, a swipe or the arrow keys.
    The slides keep moving all the time; only the pause button stops them. */
-const role = document.querySelector('.rv');
+const role = document.querySelector('.ab-way .rv');
 if (role) {
   const bgs = [...role.querySelectorAll('.rv-bg')], slides = [...role.querySelectorAll('.rv-slide')];
   const tabs = [...role.querySelectorAll('.rv-nav button')], play = role.querySelector('.rv-play');
@@ -310,7 +310,9 @@ if (role) {
   sync();
 }
 
-/* Regions Served: the map and the tiles light up one region after another */
+/* Regions Served: the map and the tiles light up one region after another.
+   Click a region to go to it; the motion then carries on from there.
+   Moving the mouse over a tile does nothing */
 const rgMap = document.querySelector('.rg-map');
 if (rgMap) {
   const EVERY = 3000; // how long each region stays lit (ms)
