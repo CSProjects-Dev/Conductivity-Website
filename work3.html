@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Work - Conductivity Career & HR Solutions</title>
+ <link rel="icon" type="image/png" href="images/conductivity.png">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Outfit:wght@700;800&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shell.css">
+
+<style>
+.wk{--serif:'Plus Jakarta Sans',system-ui,sans-serif;display:flow-root;padding-top:var(--head);overflow:clip;color:var(--navy);background:#fff}
+.wk h1,.wk h2{margin:0;font-weight:700;letter-spacing:-.04em!important;line-height:1.14}
+.wk h2::after{display:none}
+.wk h1 em,.wk .hd em{padding:0 .1em 0 .04em;font:400 1.42em/.7 'Allura',cursive;letter-spacing:0;color:var(--red);-webkit-text-stroke:.012em var(--red)}
+.wk h3{letter-spacing:-.02em}
+.wk u{text-decoration:none}
+.wk :focus-visible{outline:3px solid #ff3b43;outline-offset:3px}
+
+/* ===== Talent Pipeline ===== */
+.pipe{--liq:#ff2f38;--H:clamp(350px,calc(100vh - var(--head) - 290px),500px);position:relative;isolation:isolate;overflow:clip;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:min(840px,calc(100vh - var(--head) - 32px));margin:16px 16px 0;padding:38px 0 30px;border:9px solid #23235c;border-radius:34px;color:#fff;background:#07071d}
+.pipe.two{--liq:#2b9cff}
+.pipe::before{content:"";position:absolute;z-index:-1;inset:-10%;background:radial-gradient(34% 56% at 8% 92%,#e31b23b3,#e31b2333 50%,transparent),radial-gradient(40% 62% at 96% 6%,#3b3bb8b3,transparent);animation:wkGlow 13s ease-in-out infinite alternate}
+@keyframes wkGlow{to{transform:translate(4%,-3%) scale(1.1)}}
+.pipe header{all:unset;display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;width:min(1480px,93%);margin:0 auto}
+.pipe h1{width:auto;font-size:clamp(42px,5vw,78px)}
+.pipe h1 em{color:#ff2f38;-webkit-text-stroke-color:#ff2f38}
+.sw{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;padding:6px;border-radius:50px;background:#fff}
+.sw::before{content:"";position:absolute;z-index:-1;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:50px;background:var(--navy);transition:translate .6s cubic-bezier(.65,0,.15,1)}
+.pipe.two .sw::before{translate:100% 0}
+.sw button{display:flex;align-items:center;justify-content:center;gap:11px;padding:14px 26px;border:0;border-radius:50px;background:none;color:var(--navy);font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer;transition:color .4s}
+.sw .on{color:#fff}.sw i{color:var(--red)}.sw .on i{color:#ff5a61}
+.lines{display:grid}
+.tp-line{grid-area:1/1;min-width:0;visibility:hidden;opacity:0;translate:0 70px;transition:opacity .4s,translate .5s ease-in,visibility 0s .5s}
+.tp-line.on{visibility:visible;opacity:1;translate:0 0;transition:opacity .6s .25s,translate .8s .25s cubic-bezier(.2,.8,.2,1)}
+.lines{width:min(1480px,93%);margin:0 auto;justify-self:center}
+.stages-row{container-type:inline-size;display:flex;height:var(--H);touch-action:pan-y}
+/* --s: how much of a closed arrow you see, --d: depth of the arrow point, --g: gap between arrows */
+.st{--s:clamp(76px,7cqw,98px);--d:34px;--g:9px;--open:calc(100cqw - var(--n)*var(--s));position:relative;flex:none;width:calc(var(--s) + var(--d) - var(--g));height:100%;margin-left:calc(var(--g) - var(--d));overflow:hidden;color:#fff;background:#30308a;clip-path:polygon(0 0,calc(100% - var(--d)) 0,100% 50%,calc(100% - var(--d)) 100%,0 100%,var(--d) 50%);transition:width .95s cubic-bezier(.65,0,.15,1),height .95s cubic-bezier(.65,0,.15,1),background .5s}
+.st:first-child{margin-left:0;clip-path:polygon(0 0,calc(100% - var(--d)) 0,100% 50%,calc(100% - var(--d)) 100%,0 100%)}
+.st.done{background:var(--liq)}
+.two .st.done{background:#0b6fd0}
+.st:not(.on):hover{background:var(--red)}
+.st.on,.st.on:first-child{width:var(--open);color:var(--navy);background:#fff}
+.tab{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px calc(var(--d)*.1) 30px 0;border:0;background:none;color:inherit;cursor:pointer;transition:opacity .3s .45s}
+.st:first-child .tab{padding-right:calc(var(--d)*.9)}
+.tab b{font:800 40px/1 'Outfit',sans-serif;transition:scale .4s cubic-bezier(.3,1.6,.5,1)}
+.tab:hover b{scale:1.22}
+.tab span{writing-mode:vertical-rl;rotate:180deg;font-size:18px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.tab:focus-visible{outline-offset:-8px}
+.st.on .tab{opacity:0;pointer-events:none;transition:opacity .15s}
+.pane{position:absolute;left:0;top:0;width:var(--open);height:100%;display:grid;grid-template-columns:.95fr 1fr;padding:16px calc(var(--d) + 8px) 16px calc(var(--d) + 14px);visibility:hidden;opacity:0;translate:90px 0;transition:opacity .2s,translate 0s .3s,visibility 0s .3s}
+.st:first-child .pane{padding-left:16px}
+.st.on .pane{visibility:inherit;opacity:1;translate:0 0;transition:opacity .5s .4s,translate .8s .35s cubic-bezier(.2,.8,.2,1)}
+.art{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:20px;background:radial-gradient(circle at 50% 46%,#fff,#e3e7f7)}
+.say{display:flex;flex-direction:column;justify-content:center;padding:14px clamp(14px,2vw,40px) 14px clamp(24px,2.6vw,48px)}
+.say small{width:fit-content;padding:7px 16px;border-radius:30px;background:#ffe3e4;color:#c40f17;font-size:14px;font-weight:700}
+.two .say small{background:#e0efff;color:#0b5cab}
+.say h2{margin-top:18px;font-size:clamp(27px,2.7vw,44px);text-wrap:balance}
+.say p{margin-top:14px;font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:#42445f}
+.ctl{display:flex;justify-content:center;gap:12px}
+.ctl button{width:50px;height:50px;border:1px solid #ffffff73;border-radius:50%;background:#ffffff14;color:#fff;font-size:16px;cursor:pointer;transition:.3s}
+.ctl button:hover{background:#fff;color:var(--navy);scale:1.08}
+
+/* small pictures inside the stations */
+.a-orb{position:relative;width:236px;height:236px;display:grid;place-items:center}
+.a-orb::before{content:"";position:absolute;inset:26px;border:2px dashed #b3b9dd;border-radius:50%}
+.a-orb>b{width:92px;height:92px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:#fff;font-size:36px}
+.a-orb>div{position:absolute;inset:0;animation:spin 26s linear infinite}
+.a-orb span{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;transform:rotate(calc(var(--k)*60deg)) translateY(-92px) rotate(calc(var(--k)*-60deg))}
+.a-orb u{width:100%;height:100%;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--red);font-size:18px;box-shadow:0 8px 20px #1211422e;animation:spin 26s linear infinite reverse}
+.a-orb.b u{color:#0b6fd0}
+@keyframes spin{to{rotate:360deg}}
+.a-bars{display:grid;gap:20px;width:76%}
+.a-bars p{display:flex;align-items:center;gap:15px;color:var(--navy);font-size:21px}.a-bars i{width:28px;text-align:center}
+.a-bars span{flex:1;height:17px;border-radius:17px;background:#cfd5ec;overflow:hidden}
+.a-bars u{display:block;width:0;height:100%;border-radius:17px;background:linear-gradient(90deg,var(--navy),var(--red))}
+.st.on .a-bars u{width:var(--w);transition:width 1.1s calc(var(--k)*.14s + .9s) cubic-bezier(.2,.8,.2,1)}
+.a-sig{position:relative;width:230px;height:230px;display:grid;place-items:center}
+.a-sig b{width:134px;height:134px;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 16px 40px #e31b2347}.a-sig img{width:82px}
+.a-sig span{position:absolute;inset:10px;border:4px solid transparent;border-top-color:var(--red);border-right-color:var(--red);border-radius:50%;animation:spin 3.4s linear infinite}
+.a-sig span+span{inset:28px;border-color:transparent;border-bottom-color:#3b3bb8;border-left-color:#3b3bb8;animation-duration:4.6s;animation-direction:reverse}
+.a-path{width:min(320px,86%)}.a-path path{fill:none;stroke-width:13;stroke-linecap:round}.a-path .p0{stroke:#c3cae6}.a-path .p1{stroke:var(--red);stroke-dasharray:1;stroke-dashoffset:1}.a-path circle{fill:var(--navy)}
+.st.on .a-path .p1{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s 1s ease-in-out}
+.art:has(.a-path){container-type:size}
+.a-ends{position:absolute;left:calc(50% + min(320px,86cqw)*.3);top:50%;display:grid;gap:calc(min(320px,86cqw)*.045);translate:-50% -50%}
+.a-ends i{width:calc(min(320px,86cqw)*.186);aspect-ratio:1;display:grid;place-items:center;border-radius:18px;background:#fff;color:var(--navy);font-size:21px;box-shadow:0 8px 20px #1211422e;transition:background .4s 2s,color .4s 2s}
+.st.on .a-ends i:first-child{background:var(--red);color:#fff}
+.a-cv{position:relative;display:grid;align-content:start;gap:11px;width:190px;height:244px;padding:22px 20px;border-radius:12px;background:#fff;box-shadow:0 18px 40px #12114233;rotate:-3deg}
+.a-cv div{display:flex;align-items:center;gap:13px;margin-bottom:6px}.a-cv b{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;font-size:19px}.a-cv div p{flex:1;display:grid;gap:8px}
+.a-cv u{display:block;width:var(--w);height:9px;border-radius:9px;background:#cdd3ea}
+.a-cv>u,.a-cv.list u{transform:scaleX(0);transform-origin:left}
+.st.on .a-cv>u,.st.on .a-cv.list u{transform:none;transition:transform .5s calc(var(--k)*.28s + .9s)}
+.a-cv.list{gap:18px;padding-top:30px}.a-cv.list p{display:flex;align-items:center;gap:12px;color:#0b6fd0;font-size:16px}.a-cv.list p u{flex:0 1 auto}
+.pen{position:absolute;right:-20px;bottom:22px;font-size:42px;color:var(--navy);animation:pen 1.1s ease-in-out infinite alternate}@keyframes pen{to{transform:translate(-13px,-9px) rotate(-9deg)}}
+.a-chat{display:grid;gap:18px;width:80%}
+.a-chat p{display:flex;align-items:flex-end;gap:12px}.a-chat p+p{flex-direction:row-reverse}
+.a-chat p>i{flex:0 0 52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:#fff;font-size:21px}.a-chat p+p>i{background:var(--red)}.two .a-chat p+p>i{background:#0b6fd0}
+.a-chat span{flex:1;display:grid;gap:9px;padding:17px 18px;border-radius:19px 19px 19px 4px;background:#fff;box-shadow:0 10px 24px #12114224}.a-chat p+p span{border-radius:19px 19px 4px 19px}
+.a-chat span u{height:9px;border-radius:9px;background:#cdd3ea}.a-chat span u:last-child{width:58%}
+.a-chat p{opacity:0;scale:.85}.st.on .a-chat p{opacity:1;scale:1;transition:.5s .9s cubic-bezier(.3,1.5,.5,1)}.st.on .a-chat p+p{transition-delay:1.5s}
+.a-chat div{display:flex;justify-content:center;gap:8px;color:#f5a800;font-size:21px}
+.a-step{position:relative;display:flex;align-items:flex-end;gap:7px;width:84%;height:212px}
+.a-step span{flex:1;border-radius:11px 11px 0 0;background:#bcc4e4}.a-step span:nth-child(1){height:24%}.a-step span:nth-child(2){height:40%;background:#8288bd}.a-step span:nth-child(3){height:56%;background:#3f3f8c}.a-step span:nth-child(4){height:72%;background:var(--red)}
+.a-step u{display:block;padding-top:9px;text-align:center;font-size:15px;font-weight:700}.a-step span:nth-child(4) u{color:#fff}
+.a-step b{position:absolute;left:12.5%;bottom:24%;translate:-50% 0;color:var(--navy);font-size:45px;line-height:1}
+.st.on .a-step b{animation:climb 5s 1s cubic-bezier(.6,0,.3,1) both}
+@keyframes climb{0%,12%{left:12.5%;bottom:24%}30%,40%{left:37.5%;bottom:40%}58%,68%{left:62.5%;bottom:56%}88%,100%{left:87.5%;bottom:72%}}
+.a-find{position:relative;display:grid;grid-template-columns:repeat(4,52px);gap:13px}
+.a-find span{height:52px;display:grid;place-items:center;border-radius:15px;background:#fff;color:#9aa2cc;font-size:20px;box-shadow:0 6px 16px #1211421f}
+.a-find b{position:absolute;left:0;top:0;font-size:88px;line-height:1;color:#0b6fd0;animation:find 6s ease-in-out infinite}
+@keyframes find{0%,100%{transform:translate(0,0)}30%{transform:translate(150px,20px)}65%{transform:translate(70px,94px)}}
+.a-short{display:grid;gap:11px;width:78%}.a-short p{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 12px;border-radius:15px;background:#fff;color:#8d94bd;box-shadow:0 7px 18px #1211421f}
+.a-short p>i:first-child{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#e3e7f7;color:var(--navy)}.a-short span{flex:1;display:grid;gap:7px}.a-short u{height:8px;border-radius:8px;background:#cdd3ea}.a-short u+u{width:60%}
+.st.on .a-short .ok{box-shadow:0 0 0 3px #0b6fd0,0 12px 26px #0b6fd040;color:#0b6fd0;transition:.5s calc(var(--k)*.3s + 1.1s)}
+.a-join{position:relative;display:flex;align-items:center;justify-content:center;width:84%}.a-join b{z-index:1;width:88px;height:88px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:#fff;font-size:33px}.a-join b:first-child{background:#0b6fd0}
+.a-join em{flex:0 1 120px;height:9px;background:repeating-linear-gradient(90deg,#8d94bd 0 13px,transparent 13px 25px);animation:run1 1s linear infinite}@keyframes run1{to{background-position:25px 0}}
+.a-join>i{position:absolute;z-index:2;width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--red);font-size:25px;box-shadow:0 12px 28px #12114240}
+
+/* ===== the rest of the page ===== */
+.hd{text-align:center}
+.hd h2{margin-inline:auto;font-size:clamp(38px,4.8vw,74px)}
+.hd p{text-wrap:balance;max-width:620px;margin:18px auto 0;font-size:18px;line-height:1.65;color:#42445f}
+.prep{padding:96px 4% 0}
+.pr{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:clamp(36px,5vw,84px);width:min(1320px,100%);margin:64px auto 0}
+.pr+.pr{margin-top:72px}
+.pr:nth-of-type(3){grid-template-columns:1fr 1.08fr}.pr:nth-of-type(3) .pr-sc{order:2}
+/* picture: who comes in > Conductivity > who goes out */
+.pr-sc{--t:clamp(92px,9.9vw,150px);position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;height:clamp(350px,31vw,440px);padding:54px clamp(22px,2.6vw,42px) 0;border-radius:32px;background:radial-gradient(70% 90% at 12% 0,#ff5a61,transparent),linear-gradient(135deg,#e31b23,#a50d14)}
+.pr:nth-of-type(3) .pr-sc{background:radial-gradient(70% 90% at 88% 0,#3f3fae,transparent),linear-gradient(135deg,#1c1b66,#0c0b33)}
+.pr:nth-of-type(4) .pr-sc{background:radial-gradient(70% 90% at 12% 0,#3a9bff,transparent),linear-gradient(135deg,#0b6fd0,#064787)}
+.pr-t{position:relative;display:grid;justify-items:center;gap:14px;color:#fff;font-size:17px;font-weight:700;line-height:1.2;text-align:center}
+.pr-t>i{width:var(--t);height:var(--t);display:grid;place-items:center;border-radius:30px;background:#ffffff24;box-shadow:inset 0 0 0 1.5px #ffffff66;font-size:calc(var(--t)*.38)}
+.pr-t.to>i{background:#fff;color:var(--navy);box-shadow:0 22px 44px #0000004d}
+.pr-t b{position:absolute;right:-13px;top:-13px;width:42px;height:42px;display:grid;place-items:center;border:4px solid #fff;border-radius:50%;background:#12924f;color:#fff;font-size:16px;scale:0}
+.pr.show .pr-t b{scale:1;transition:scale .6s 1.9s cubic-bezier(.3,1.7,.5,1)}
+.pr-t.to>i{opacity:0;transform:translateX(-46px) scale(.8)}.pr.show .pr-t.to>i{opacity:1;transform:none;transition:.8s 1.2s cubic-bezier(.2,.9,.2,1)}
+.pr-g{flex:none;position:relative;width:calc(var(--t)*.82);height:calc(var(--t)*.82);margin-bottom:34px;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 0 0 9px #ffffff33,0 20px 44px #00000040}
+.pr-g img{width:54%}
+.pr-g span{position:absolute;left:50%;bottom:calc(100% + 22px);width:46px;height:46px;margin-left:-23px;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--red);font-size:18px;opacity:0;animation:prDrop 6s calc(var(--k)*2s) ease-in infinite}
+.pr:nth-of-type(n+3) .pr-g span{color:var(--navy)}
+@keyframes prDrop{0%{opacity:0;transform:translateY(-34px)}5%,20%{opacity:1;transform:none}30%,100%{opacity:0;transform:translateY(64px) scale(.3)}}
+.pr-a{display:flex;gap:3px;margin-bottom:34px;color:#fff;font-size:clamp(16px,1.6vw,23px)}
+.pr-a i{opacity:.3;animation:prGo 1.5s calc(var(--k)*.22s) infinite}@keyframes prGo{0%,60%,100%{opacity:.3}25%{opacity:1}}
+.pr h3{font-size:clamp(31px,3.2vw,48px);line-height:1.1;letter-spacing:-.04em;text-wrap:balance}
+.pr-x p{text-wrap:pretty}.pr-x>p{margin-top:14px;font-size:18px;line-height:1.6;color:#42445f}
+.pr-x ol{display:grid;margin:24px 0 0;padding:0;list-style:none}
+.pr-x li{display:flex;align-items:center;gap:20px;padding:17px 0;border-top:1px solid #d5d9ec;transition:translate .35s cubic-bezier(.2,.8,.2,1)}
+.pr-x li>i{flex:0 0 50px;height:50px;display:grid;place-items:center;border-radius:15px;background:var(--navy);color:#fff;font-size:19px;transition:background .3s}
+.pr-x li:hover{translate:10px 0}.pr-x li:hover>i{background:var(--red)}
+.pr-x strong{display:block;font-size:19px;line-height:1.3;letter-spacing:-.01em}.pr-x span p{margin-top:3px;font-size:16.5px;line-height:1.5;color:#42445f}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;width:min(1240px,100%);margin:auto;list-style:none;padding:0}
+.three li{position:relative;isolation:isolate;overflow:hidden;padding:34px 32px 38px;border-radius:26px;background:#eef1fb;transition:color .35s,translate .4s cubic-bezier(.3,1.5,.5,1),box-shadow .4s}
+.three li::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--navy);transform:translateY(101%);transition:transform .5s cubic-bezier(.65,0,.15,1)}
+.three li:hover{color:#fff;translate:0 -8px;box-shadow:0 26px 50px #12114238}.three li:hover::before{transform:none}
+.three i{width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:var(--red);color:#fff;font-size:22px}
+.three h3{margin-top:22px;font-size:25px;line-height:1.22}.three p{margin-top:10px;font-size:17px;line-height:1.6;color:#42445f;transition:color .3s}.three li:hover p{color:#dfe1f4}
+.chk{position:relative;isolation:isolate;overflow:hidden;margin:96px 16px 0;padding:84px 5% 88px;border:9px solid #23235c;border-radius:34px;color:#fff;background:radial-gradient(40% 70% at 100% 100%,#e31b2399,transparent),radial-gradient(44% 70% at 0 0,#3b3bb899,transparent),#07071d}
+.chk .hd p{color:#dfe1f4}.chk .hd em{color:#ff2f38;-webkit-text-stroke-color:#ff2f38}
+.chk ol{display:grid;grid-template-columns:1fr 1fr;gap:0 70px;width:min(1180px,100%);margin:54px auto 0;padding:0;list-style:none}
+.chk li{position:relative;display:flex;align-items:center;gap:26px;padding:26px 8px;border-top:1px solid #ffffff38;transition:padding .45s cubic-bezier(.2,.8,.2,1)}
+.chk li::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:3px;background:#ff2f38;transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.65,0,.15,1)}
+.chk li:hover{padding-left:22px}.chk li:hover::before{transform:none}
+.chk b{min-width:58px;font:800 60px/1 'Outfit',sans-serif;color:#ff4a52}
+.chk h3{font-size:23px;line-height:1.25}.chk li p{margin-top:5px;font-size:17px;color:#d3d6ee}
+.ent{padding:96px 4% 0}.ent .three{margin-top:48px}
+.soon{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:30px;width:min(1240px,92%);margin:96px auto 0;padding:52px 56px;border-radius:30px;color:#fff;background:linear-gradient(90deg,#121142f5 30%,#121142a6),url(images/talent-bg.jpg) center/cover}
+.soon h2{font-size:clamp(32px,3.6vw,54px)}.soon p{margin-top:10px;font-size:18px;color:#e2e4f6}
+.soon span{display:flex;align-items:center;gap:13px;padding:17px 30px;border-radius:50px;background:#fff;color:var(--navy);font-size:17px;font-weight:700;white-space:nowrap}.soon span i{color:var(--red)}
+.go{padding:100px 6% 104px;text-align:center}.go h2{margin-inline:auto;font-size:clamp(40px,5.6vw,86px)}
+.go div{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:38px}
+.go a{display:inline-flex;align-items:center;gap:13px;padding:20px 36px;border-radius:50px;color:#fff;font-size:17px;font-weight:700;text-decoration:none;background:linear-gradient(110deg,var(--red) 0 50%,var(--navy) 50% 100%) right center/240% 100%;transition:background-position .45s,box-shadow .3s}
+.go a+a{background-image:linear-gradient(110deg,var(--navy) 0 50%,var(--red) 50% 100%)}
+.go a:hover{background-position:left center;box-shadow:0 14px 30px #12114240}.go a i{transition:translate .3s}.go a:hover i{translate:6px 0}
+@media(min-width:1600px){.pipe,.chk{max-width:1800px;margin-inline:auto}}
+@media(max-width:1100px){
+  .stages-row{flex-direction:column;height:auto}
+  .st,.st:first-child{--s:58px;--d:16px;--g:6px;--open:360px;width:100%;height:calc(var(--s) + var(--d) - var(--g));margin:calc(var(--g) - var(--d)) 0 0;clip-path:polygon(0 0,50% var(--d),100% 0,100% calc(100% - var(--d)),50% 100%,0 calc(100% - var(--d)))}
+  .st:first-child{margin:0;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--d)),50% 100%,0 calc(100% - var(--d)))}
+  .st.on,.st.on:first-child{width:100%;height:var(--open)}
+  .tab,.st:first-child .tab{flex-direction:row;justify-content:flex-start;gap:18px;padding:4px 24px 6px}.st:first-child .tab{padding-bottom:16px}
+  .tab b{min-width:24px;font-size:28px}.tab span{writing-mode:initial;rotate:none;font-size:17px}
+  .pane,.st:first-child .pane{width:100%;height:var(--open);padding:30px 18px 28px}.st:not(.on) .pane{translate:0 50px!important}.st:first-child .pane{padding-top:16px}
+}
+@media(max-width:1000px){.pr.pr.pr{grid-template-columns:minmax(0,1fr)}.pr .pr-sc.pr-sc{order:0}.chk ol{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  .pipe{margin:12px 12px 0;padding:26px 0 24px;border-width:6px;border-radius:28px;gap:20px;min-height:0}
+  .pipe header{justify-content:center;text-align:center;gap:18px}
+  .sw{width:100%}.sw i{display:none}.sw button{padding:14px 0;font-size:clamp(12.5px,3.5vw,15px);letter-spacing:-.02em}
+  .st,.st:first-child{--s:50px;--d:12px;--g:5px;--open:468px}.tab b{font-size:24px}.tab span{font-size:16px}
+  .pane,.st:first-child .pane{grid-template-columns:minmax(0,1fr);grid-template-rows:222px 1fr;padding:22px 10px 18px}.st:first-child .pane{padding-top:10px}
+  .say{justify-content:flex-start;padding:16px 12px 0}.say small{font-size:13px;padding:5px 13px}.say h2{margin-top:10px;font-size:25px}.say p{margin-top:8px;font-size:16px}
+  .a-orb,.a-sig{zoom:.86}.a-cv{zoom:.82}.a-step{height:180px}
+  .pr{gap:26px;margin-top:38px}.pr+.pr{margin-top:54px}.pr-sc{--t:92px;height:300px;padding:58px 16px 0;border-radius:26px}.pr-t{font-size:14.5px}.pr-t>i{border-radius:22px}.pr-t b{width:34px;height:34px;right:-9px;top:-10px;font-size:13px;border-width:3px}.pr-g{box-shadow:0 0 0 6px #ffffff33,0 14px 30px #00000040}.pr-g span{width:40px;height:40px;margin-left:-20px;font-size:16px}.pr-a{font-size:13px;gap:1px}.pr-a i:nth-child(3){display:none}.pr-x>p{font-size:17px}.pr-x li{gap:16px}
+  .hd p{font-size:16.5px}.prep{padding:64px 16px 0}.three{gap:14px}.three li{padding:26px 24px 28px}
+  .chk{margin:60px 12px 0;padding:54px 18px;border-width:6px;border-radius:28px}.chk ol{margin-top:30px}.chk li{gap:16px;padding:20px 2px}.chk b{min-width:42px;font-size:44px}.chk h3{font-size:20px}.chk li p{font-size:16px}
+  .ent{padding:64px 16px 0}.ent .three{margin-top:30px}
+  .soon{flex-direction:column;align-items:flex-start;width:calc(100% - 24px);margin-top:60px;padding:36px 26px;border-radius:26px}.go{padding:68px 6%}.go a{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.wk *,.wk ::before,.wk ::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="nav">
+  <a href="index.html" class="logo"><img src="images/logo.png" alt="Conductivity"></a>
+  <button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav id="menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="services.html">Services</a>
+    <a href="Edu-Directory.html">Education Directory</a>
+    <a href="how-we-work.html" class="active" aria-current="page">How We Work</a>
+    <a href="contact.html" class="btn red">Contact Us</a>
+  </nav>
+</header>
+<main id="home" class="wk">
+<section class="pipe" aria-label="Talent pipeline">
+  <header><h1>Talent <em>Pipeline</em></h1>
+    <div class="sw"><button type="button" class="on" aria-pressed="true"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i>Students &amp; Employees</button><button type="button" aria-pressed="false"><i class="fa-solid fa-building" aria-hidden="true"></i>Clients</button></div></header>
+  <div class="lines"><div class="tp-line on" data-line="0"><div class="stages-row" style="--n:6"><article class="st on"><button type="button" class="tab"><b>1</b><span>Interest & background</span></button><div class="pane"><div class="art"><div class="a-orb"><b><i class="fa-solid fa-user" aria-hidden="true"></i></b><div><span style="--k:0"><u><i class="fa-solid fa-palette" aria-hidden="true"></i></u></span><span style="--k:1"><u><i class="fa-solid fa-code" aria-hidden="true"></i></u></span><span style="--k:2"><u><i class="fa-solid fa-book-open" aria-hidden="true"></i></u></span><span style="--k:3"><u><i class="fa-solid fa-chart-line" aria-hidden="true"></i></u></span><span style="--k:4"><u><i class="fa-solid fa-gears" aria-hidden="true"></i></u></span><span style="--k:5"><u><i class="fa-solid fa-microphone" aria-hidden="true"></i></u></span></div></div></div><div class="say"><small>Stage 1 of 7</small><h2>Interest & Background</h2><p>We start with you: what you enjoy, what you have studied and what you have done so far.</p></div></div></article><article class="st"><button type="button" class="tab"><b>2</b><span>Skills guidance</span></button><div class="pane"><div class="art"><div class="a-bars"><p><i class="fa-solid fa-laptop-code" aria-hidden="true"></i><span><u style="--w:86%;--k:0"></u></span></p><p><i class="fa-solid fa-comments" aria-hidden="true"></i><span><u style="--w:64%;--k:1"></u></span></p><p><i class="fa-solid fa-people-group" aria-hidden="true"></i><span><u style="--w:78%;--k:2"></u></span></p><p><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><span><u style="--w:52%;--k:3"></u></span></p></div></div><div class="say"><small>Stage 2 of 7</small><h2>Guidance According to Skills</h2><p>We look at your skills and show you which ones are strong, and which ones to build next.</p></div></div></article><article class="st"><button type="button" class="tab"><b>3</b><span>Conductivity steps in</span></button><div class="pane"><div class="art"><div class="a-sig"><span></span><span></span><b><img src="images/sigma.png" alt=""></b></div></div><div class="say"><small>Stage 3 of 7</small><h2>Conductivity Moves You Forward</h2><p>Our team takes your case and plans the next steps with you, based on your skills.</p></div></div></article><article class="st"><button type="button" class="tab"><b>4</b><span>Career path</span></button><div class="pane"><div class="art"><svg class="a-path" viewBox="0 0 320 240" aria-hidden="true"><path class="p0" d="M24 120H110C160 120 160 46 214 46H236"/><path class="p0" d="M110 120H236"/><path class="p0" d="M110 120C160 120 160 194 214 194H236"/><path class="p1" pathLength="1" d="M24 120H110C160 120 160 46 214 46H236"/><circle cx="24" cy="120" r="15"/></svg><div class="a-ends"><i class="fa-solid fa-rocket" aria-hidden="true"></i><i class="fa-solid fa-briefcase" aria-hidden="true"></i><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div></div><div class="say"><small>Stage 4 of 7</small><h2>Choose Your Career Path</h2><p>We prepare you for what comes next, and help you choose the path that fits you best.</p></div></div></article><article class="st"><button type="button" class="tab"><b>5</b><span>CV design</span></button><div class="pane"><div class="art"><div class="a-cv"><div><b><i class="fa-solid fa-user" aria-hidden="true"></i></b><p><u style="--w:80%"></u><u style="--w:55%"></u></p></div><u style="--w:100%;--k:0"></u><u style="--w:92%;--k:1"></u><u style="--w:70%;--k:2"></u><u style="--w:100%;--k:3"></u><u style="--w:84%;--k:4"></u><u style="--w:60%;--k:5"></u><i class="fa-solid fa-pen-nib pen" aria-hidden="true"></i></div></div><div class="say"><small>Stage 5 of 7</small><h2>A CV Built on Your Skills</h2><p>Want a job during your studies or career, but have no CV? We design one around your skills.</p></div></div></article><article class="st"><button type="button" class="tab"><b>6</b><span>Grooming & interview</span></button><div class="pane"><div class="art"><div class="a-chat"><p><i class="fa-solid fa-user-tie" aria-hidden="true"></i><span><u></u><u></u></span></p><p><i class="fa-solid fa-user" aria-hidden="true"></i><span><u></u><u></u><u></u></span></p><div><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></div></div></div><div class="say"><small>Stage 6 of 7</small><h2>Grooming & Interview Training</h2><p>We groom you and train you for the interview, so you walk in prepared and confident.</p></div></div></article><article class="st"><button type="button" class="tab"><b>7</b><span>Junior to mid level</span></button><div class="pane"><div class="art"><div class="a-step"><span><u>Junior</u></span><span></span><span></span><span><u>Mid</u></span><b><i class="fa-solid fa-person-walking" aria-hidden="true"></i></b></div></div><div class="say"><small>Stage 7 of 7</small><h2>From Junior to Mid Level</h2><p>Already at junior level? The platform keeps working with you until you are ready for mid level.</p></div></div></article></div></div><div class="tp-line " data-line="1"><div class="stages-row" style="--n:5"><article class="st on"><button type="button" class="tab"><b>1</b><span>Your organization</span></button><div class="pane"><div class="art"><div class="a-orb b"><b><i class="fa-solid fa-building" aria-hidden="true"></i></b><div><span style="--k:0"><u><i class="fa-solid fa-gears" aria-hidden="true"></i></u></span><span style="--k:1"><u><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></u></span><span style="--k:2"><u><i class="fa-solid fa-users" aria-hidden="true"></i></u></span><span style="--k:3"><u><i class="fa-solid fa-coins" aria-hidden="true"></i></u></span><span style="--k:4"><u><i class="fa-solid fa-bullseye" aria-hidden="true"></i></u></span><span style="--k:5"><u><i class="fa-solid fa-truck" aria-hidden="true"></i></u></span></div></div></div><div class="say"><small>Stage 1 of 6</small><h2>Organization’s Value Delivery Model</h2><p>We learn how your organization creates value.</p></div></div></article><article class="st"><button type="button" class="tab"><b>2</b><span>Manager expectations</span></button><div class="pane"><div class="art"><div class="a-chat"><p><i class="fa-solid fa-user-tie" aria-hidden="true"></i><span><u></u><u></u><u></u></span></p><p><i class="fa-solid fa-headset" aria-hidden="true"></i><span><u></u><u></u></span></p></div></div><div class="say"><small>Stage 2 of 6</small><h2>Line Managers’ Expectations</h2><p>We listen to the managers who will lead the new hire.</p></div></div></article><article class="st"><button type="button" class="tab"><b>3</b><span>Job description</span></button><div class="pane"><div class="art"><div class="a-cv list"><p><i class="fa-solid fa-check" aria-hidden="true"></i><u style="--w:92%;--k:0"></u></p><p><i class="fa-solid fa-check" aria-hidden="true"></i><u style="--w:70%;--k:1"></u></p><p><i class="fa-solid fa-check" aria-hidden="true"></i><u style="--w:84%;--k:2"></u></p><p><i class="fa-solid fa-check" aria-hidden="true"></i><u style="--w:60%;--k:3"></u></p><p><i class="fa-solid fa-check" aria-hidden="true"></i><u style="--w:78%;--k:4"></u></p><i class="fa-solid fa-pen-nib pen" aria-hidden="true"></i></div></div><div class="say"><small>Stage 3 of 6</small><h2>Job Description & Specification</h2><p>We write down duties, skills and requirements.</p></div></div></article><article class="st"><button type="button" class="tab"><b>4</b><span>Start recruitment</span></button><div class="pane"><div class="art"><div class="a-find"><span><i class="fa-solid fa-user" aria-hidden="true"></i></span><span><i class="fa-solid fa-user" aria-hidden="true"></i></span><span><i class="fa-solid fa-user" aria-hidden="true"></i></span><span><i class="fa-solid fa-user" aria-hidden="true"></i></span><span><i class="fa-solid fa-user" aria-hidden="true"></i></span><span><i class="fa-solid fa-user" aria-hidden="true"></i></span><span><i class="fa-solid fa-user" aria-hidden="true"></i></span><span><i class="fa-solid fa-user" aria-hidden="true"></i></span><span><i class="fa-solid fa-user" aria-hidden="true"></i></span><span><i class="fa-solid fa-user" aria-hidden="true"></i></span><span><i class="fa-solid fa-user" aria-hidden="true"></i></span><span><i class="fa-solid fa-user" aria-hidden="true"></i></span><b><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></b></div></div><div class="say"><small>Stage 4 of 6</small><h2>Initiate Recruitment Process</h2><p>The search for candidates begins.</p></div></div></article><article class="st"><button type="button" class="tab"><b>5</b><span>Shortlist</span></button><div class="pane"><div class="art"><div class="a-short"><p class="ok" style="--k:0"><i class="fa-solid fa-user" aria-hidden="true"></i><span><u></u><u></u></span><i class="fa-solid fa-check" aria-hidden="true"></i></p><p class="" style="--k:1"><i class="fa-solid fa-user" aria-hidden="true"></i><span><u></u><u></u></span><i class="fa-solid fa-minus" aria-hidden="true"></i></p><p class="ok" style="--k:2"><i class="fa-solid fa-user" aria-hidden="true"></i><span><u></u><u></u></span><i class="fa-solid fa-check" aria-hidden="true"></i></p><p class="" style="--k:3"><i class="fa-solid fa-user" aria-hidden="true"></i><span><u></u><u></u></span><i class="fa-solid fa-minus" aria-hidden="true"></i></p></div></div><div class="say"><small>Stage 5 of 6</small><h2>Shortlist Suitable Profiles</h2><p>We select the profiles that fit best.</p></div></div></article><article class="st"><button type="button" class="tab"><b>6</b><span>Interview & onboarding</span></button><div class="pane"><div class="art"><div class="a-join"><b><i class="fa-solid fa-user" aria-hidden="true"></i></b><em></em><b><i class="fa-solid fa-building" aria-hidden="true"></i></b><i class="fa-solid fa-handshake" aria-hidden="true"></i></div></div><div class="say"><small>Stage 6 of 6</small><h2>Facilitate Interviews & Onboarding</h2><p>We arrange interviews and help the new person settle in.</p></div></div></article></div></div></div>
+  <div class="ctl"><button type="button" data-d="-1" aria-label="Previous stage"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><button type="button" class="play" aria-label="Pause"><i class="fa-solid fa-pause" aria-hidden="true"></i></button><button type="button" data-d="1" aria-label="Next stage"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+</section>
+<section class="prep"><div class="hd reveal"><h2>How Conductivity <em>Prepares</em> You</h2><p>Students for the industry, employees for clients, and clients for the right services.</p></div>
+  <div class="pr reveal"><div class="pr-sc" aria-hidden="true"><div class="pr-t"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i>Student</div><div class="pr-a"><i class="fa-solid fa-chevron-right" style="--k:0"></i><i class="fa-solid fa-chevron-right" style="--k:1"></i><i class="fa-solid fa-chevron-right" style="--k:2"></i></div><div class="pr-g"><img src="images/sigma.png" alt=""><span style="--k:0"><i class="fa-solid fa-compass" aria-hidden="true"></i></span><span style="--k:1"><i class="fa-solid fa-route" aria-hidden="true"></i></span><span style="--k:2"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span></div><div class="pr-a"><i class="fa-solid fa-chevron-right" style="--k:0"></i><i class="fa-solid fa-chevron-right" style="--k:1"></i><i class="fa-solid fa-chevron-right" style="--k:2"></i></div><div class="pr-t to"><i class="fa-solid fa-helmet-safety" aria-hidden="true"></i>Industry ready<b><i class="fa-solid fa-check" aria-hidden="true"></i></b></div></div><div class="pr-x"><h3>Students, Ready for Industry</h3><p>We turn what you study into what the industry asks for.</p><ol><li><i class="fa-solid fa-compass" aria-hidden="true"></i><span><strong>Skills guidance</strong><p>We find your strong skills and the ones you need to build.</p></span></li><li><i class="fa-solid fa-route" aria-hidden="true"></i><span><strong>Career path</strong><p>We help you choose the field that fits you best.</p></span></li><li><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span><strong>CV and interview training</strong><p>You get a CV built on your skills and practice for the interview.</p></span></li></ol></div></div><div class="pr reveal"><div class="pr-sc" aria-hidden="true"><div class="pr-t"><i class="fa-solid fa-user-tie" aria-hidden="true"></i>Employee</div><div class="pr-a"><i class="fa-solid fa-chevron-right" style="--k:0"></i><i class="fa-solid fa-chevron-right" style="--k:1"></i><i class="fa-solid fa-chevron-right" style="--k:2"></i></div><div class="pr-g"><img src="images/sigma.png" alt=""><span style="--k:0"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span><span style="--k:1"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span><span style="--k:2"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></span></div><div class="pr-a"><i class="fa-solid fa-chevron-right" style="--k:0"></i><i class="fa-solid fa-chevron-right" style="--k:1"></i><i class="fa-solid fa-chevron-right" style="--k:2"></i></div><div class="pr-t to"><i class="fa-solid fa-handshake" aria-hidden="true"></i>Client ready<b><i class="fa-solid fa-check" aria-hidden="true"></i></b></div></div><div class="pr-x"><h3>Employees, Ready for Clients</h3><p>We prepare working people to meet what our clients expect.</p><ol><li><i class="fa-solid fa-chart-simple" aria-hidden="true"></i><span><strong>Skills assessment</strong><p>We check your practical ability and your job knowledge.</p></span></li><li><i class="fa-solid fa-bullseye" aria-hidden="true"></i><span><strong>Matched to the right role</strong><p>We compare your profile with what the client needs.</p></span></li><li><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i><span><strong>Growth to the next level</strong><p>We keep grooming you as you move from junior to mid level.</p></span></li></ol></div></div><div class="pr reveal"><div class="pr-sc" aria-hidden="true"><div class="pr-t"><i class="fa-solid fa-building" aria-hidden="true"></i>Client</div><div class="pr-a"><i class="fa-solid fa-chevron-right" style="--k:0"></i><i class="fa-solid fa-chevron-right" style="--k:1"></i><i class="fa-solid fa-chevron-right" style="--k:2"></i></div><div class="pr-g"><img src="images/sigma.png" alt=""><span style="--k:0"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></span><span style="--k:1"><i class="fa-solid fa-sliders" aria-hidden="true"></i></span><span style="--k:2"><i class="fa-solid fa-user-check" aria-hidden="true"></i></span></div><div class="pr-a"><i class="fa-solid fa-chevron-right" style="--k:0"></i><i class="fa-solid fa-chevron-right" style="--k:1"></i><i class="fa-solid fa-chevron-right" style="--k:2"></i></div><div class="pr-t to"><i class="fa-solid fa-people-group" aria-hidden="true"></i>Right team<b><i class="fa-solid fa-check" aria-hidden="true"></i></b></div></div><div class="pr-x"><h3>Clients, Ready for the Right Service</h3><p>We prepare your organization too, so the people and services we provide fit your need.</p><ol><li><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span><strong>Confirming client expectations</strong><p>We agree on the role, the skills and what success looks like.</p></span></li><li><i class="fa-solid fa-sliders" aria-hidden="true"></i><span><strong>Live calibration</strong><p>We share early profiles and adjust the search using your feedback.</p></span></li><li><i class="fa-solid fa-user-check" aria-hidden="true"></i><span><strong>Providing talent</strong><p>You receive suitable candidates who are ready to join.</p></span></li></ol></div></div></section>
+<section class="chk"><div class="hd reveal"><h2>How We <em>Assess</em> Candidates</h2><p>Six checks before a profile reaches you.</p></div>
+  <ol><li class="reveal"><b>1</b><div><h3>Talent Sourcing</h3><p>Finding people from many channels.</p></div></li><li class="reveal"><b>2</b><div><h3>Candidate Screening</h3><p>Checking basic fit and background.</p></div></li><li class="reveal"><b>3</b><div><h3>Technical Interviews</h3><p>Testing job knowledge.</p></div></li><li class="reveal"><b>4</b><div><h3>HR Interviews & Job-Profile Matching</h3><p>Matching the person to the role.</p></div></li><li class="reveal"><b>5</b><div><h3>Personality Testing</h3><p>Understanding working style.</p></div></li><li class="reveal"><b>6</b><div><h3>Skills Assessment</h3><p>Measuring practical ability.</p></div></li></ol></section>
+<section class="ent"><div class="hd reveal"><h2>Commercial <em>Entities</em></h2><p>Every search starts with a business. You share the need, and we build around it.</p></div>
+  <ul class="three"><li class="reveal"><i class="fa-solid fa-city" aria-hidden="true"></i><h3>Who They Are</h3><p>Companies, factories, service firms, schools and other businesses that need skilled people.</p></li><li class="reveal"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><h3>What They Share With Us</h3><p>The open roles, the skills required, team expectations and hiring timelines.</p></li><li class="reveal"><i class="fa-solid fa-gift" aria-hidden="true"></i><h3>What They Receive</h3><p>Suitable candidates, verified profiles, HR support and training for their teams.</p></li></ul></section>
+<section class="soon reveal" id="talent"><div><h2>Talent Grid</h2><p>Verified employee profiles in one place.</p></div><span><i class="fa-solid fa-lock" aria-hidden="true"></i>Coming soon</span></section>
+<section class="go hd"><h2 class="reveal">Ready to <em>start?</em></h2><div><a href="contact.html">I am looking for work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="contact.html">I am hiring <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></section>
+</main>
+<footer class="site">
+  <div class="cols">
+    <div>
+      <span class="chip"><img src="images/logo.png" alt="Conductivity"></span>
+      <p>Connecting talent. Creating opportunity.</p>
+      <div class="social">
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="index.html#solutions">Solutions</a>
+      <a href="how-we-work.html">How We Work</a>
+      <a href="Edu-Directory.html">Education Directory</a>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <a href="services.html">HR Solutions</a>
+      <a href="services.html">Tech / Info</a>
+      <a href="services.html">Leadership</a>
+      <a href="services.html">EOR / PEO / ODE Training</a>
+      <a href="services.html">Training &amp; Development</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><i class="fa-solid fa-location-dot"></i> B-65, Block 2. Gulshan-e-Iqbal, Karachi, Pakistan.</p>
+      <a href="mailto:info@example.com"><i class="fa-solid fa-envelope"></i> info@example.com</a>
+      <p><i class="fa-solid fa-phone"></i> +92 21 34800809, +92 21 34832777</p>
+      <p><i class="fa-solid fa-clock"></i> Office hours: add here</p>
+    </div>
+  </div>
+  <div class="legal">
+    <span>© <span id="year">2026</span> Conductivity. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></span>
+  </div>
+</footer>
+<div id="progress"></div><a href="#" id="top" aria-label="Back to top">↑</a>
+<script src="shell.js"></script>
+<script src="script.js"></script>
+<script>
+(() => {
+  // Talent pipeline: the arrows open one after another by themselves
+  const EVERY = 7000; // how long each stage stays (ms)
+  const box = document.querySelector('.pipe'), sw = [...box.querySelectorAll('.sw button')], play = box.querySelector('.play');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lines = [...box.querySelectorAll('.tp-line')].map(el => ({ el, at: 0, st: [...el.querySelectorAll('.st')], nav: [...el.querySelectorAll('.tab')] }));
+  let now = 0, timer, paused = still, seen = false;
+  const draw = l => {
+    l.st.forEach((s, k) => { s.classList.toggle('on', k === l.at); s.classList.toggle('done', k < l.at); l.nav[k].setAttribute('aria-expanded', k === l.at); });
+  };
+  const run = () => { clearInterval(timer); if (!paused && seen) timer = setInterval(() => go(lines[now].at + 1), EVERY); };
+  const go = k => { const l = lines[now]; l.at = (k + l.st.length) % l.st.length; draw(l); run(); };
+  const line = n => {
+    now = n; box.classList.toggle('two', n === 1);
+    lines.forEach((l, k) => l.el.classList.toggle('on', k === n));
+    sw.forEach((b, k) => { b.classList.toggle('on', k === n); b.setAttribute('aria-pressed', k === n); });
+    go(0);
+  };
+  const sync = () => { play.innerHTML = `<i class="fa-solid fa-${paused ? 'play' : 'pause'}" aria-hidden="true"></i>`; play.setAttribute('aria-label', paused ? 'Play' : 'Pause'); run(); };
+  sw.forEach((b, k) => b.onclick = () => { if (k !== now) line(k); });
+  lines.forEach(l => l.nav.forEach((b, k) => b.onclick = () => go(k)));
+  box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => go(lines[now].at + +b.dataset.d));
+  play.onclick = () => { paused = !paused; sync(); };
+  box.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(lines[now].at + d); } });
+  let sx = null, sy;
+  box.addEventListener('pointerdown', e => { sx = e.target.closest('.stages-row') ? e.clientX : null; sy = e.clientY; });
+  addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - sy)) go(lines[now].at + (dx < 0 ? 1 : -1)); sx = null; });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: .3 }).observe(box);
+  lines.forEach(draw); sync();
+})();
+</script>
+</body>
+</html>
