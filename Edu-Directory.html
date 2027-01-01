@@ -473,6 +473,31 @@ h1, h2, h3, h4, .hero h1, .mt-title, .card-name, .uni-card-name,
   .empty h3 { font-size: 1.2rem; color: var(--brand); margin-bottom: 0.4rem; }
   .empty p { font-size: 0.88rem; color: var(--muted); }
 
+  .pagination {
+    max-width: 1280px; margin: -2.8rem auto 4rem; padding: 0 1.5rem;
+    display: flex; justify-content: center; align-items: center;
+    flex-wrap: wrap; gap: 0.45rem;
+  }
+  .pagination[hidden] { display: none; }
+  .pagination button {
+    min-width: 42px; min-height: 40px; padding: 0.55rem 0.8rem;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: #fff; color: var(--brand); font-family: inherit;
+    font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .pagination button:not(:disabled):hover { border-color: var(--brand); background: var(--surface); }
+  .pagination button[aria-current="page"] { border-color: var(--brand); background: var(--brand); color: #fff; }
+  .pagination button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .pagination-numbers { display: flex; align-items: center; gap: 0.35rem; }
+  .pagination-ellipsis { padding: 0 0.15rem; color: var(--muted); }
+  .pagination-hint { display: none; flex: 1 0 100%; text-align: center; color: var(--muted); font-size: 0.72rem; }
+  @media(max-width:600px) {
+    .pagination { margin-top: -2.5rem; gap: 0.35rem; }
+    .pagination button { min-width: 38px; min-height: 38px; padding: 0.45rem 0.6rem; }
+    .pagination-hint { display: block; }
+  }
+
   
 /* ============ UNIVERSITY CARDS ============ */
 
@@ -2291,10 +2316,11 @@ h1, h2, h3, h4, .hero h1, .mt-title, .card-name, .uni-card-name,
     </div>
   </div>
   <div class="meta-bar">
-    <span id="sMetaCount">Loading…</span>
+    <span id="sMetaCount" aria-live="polite">Loading…</span>
     <div class="meta-pills" id="sMetaPills"></div>
   </div>
   <div class="grid" id="sGrid"></div>
+  <nav class="pagination" id="sPagination" aria-label="School result pages" hidden></nav>
 </div>
 
 <!-- ============ COLLEGES VIEW ============ -->
@@ -2937,8 +2963,43 @@ const sReset = document.getElementById('sReset');
 const sGrid = document.getElementById('sGrid');
 const sMetaCount = document.getElementById('sMetaCount');
 const sMetaPills = document.getElementById('sMetaPills');
+const sPagination = document.getElementById('sPagination');
+const SCHOOLS_PER_PAGE = 9;
+let schoolPage = 1;
+let schoolPageCount = 1;
 
-function renderSchools() {
+function renderSchoolPagination() {
+  if (schoolPageCount <= 1) {
+    sPagination.hidden = true;
+    sPagination.innerHTML = '';
+    return;
+  }
+  const pages = [...new Set([1, schoolPage - 1, schoolPage, schoolPage + 1, schoolPageCount])]
+    .filter(page => page >= 1 && page <= schoolPageCount).sort((a, b) => a - b);
+  let previousPage = 0;
+  const pageButtons = pages.map(page => {
+    const gap = page - previousPage > 1 ? '<span class="pagination-ellipsis" aria-hidden="true">…</span>' : '';
+    previousPage = page;
+    return `${gap}<button type="button" data-school-page="${page}"${page === schoolPage ? ' aria-current="page" aria-label="Page ' + page + ', current page"' : ' aria-label="Page ' + page + '"'}>${page}</button>`;
+  }).join('');
+  sPagination.innerHTML = `
+    <button type="button" data-school-page="${schoolPage - 1}" aria-label="Previous page"${schoolPage === 1 ? ' disabled' : ''}>Previous</button>
+    <div class="pagination-numbers">${pageButtons}</div>
+    <button type="button" data-school-page="${schoolPage + 1}" aria-label="Next page"${schoolPage === schoolPageCount ? ' disabled' : ''}>Next</button>
+    <span class="pagination-hint">Swipe left or right on the results to change pages</span>
+  `;
+  sPagination.hidden = false;
+}
+
+function goToSchoolPage(page) {
+  if (page < 1 || page > schoolPageCount || page === schoolPage) return;
+  schoolPage = page;
+  renderSchools(false);
+  sGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderSchools(resetPage = true) {
+  if (resetPage) schoolPage = 1;
   const stage = sStage.value, board = sBoard.value, type = sType.value,
         area = sArea.value, maxFee = sFee.value ? parseInt(sFee.value, 10) : Infinity, sch = sScholarship.value;
   const filtered = SCHOOLS.filter(s => {
@@ -2957,9 +3018,16 @@ function renderSchools() {
   });
   if (!filtered.length) {
     sGrid.innerHTML = `<div class="empty"><h3>No schools match these filters</h3><p>Try widening the fee range, selecting "All Boards", or choosing a different area.</p></div>`;
+    schoolPageCount = 0;
+    sPagination.hidden = true;
+    sPagination.innerHTML = '';
     sMetaCount.textContent = 'Showing 0 schools'; sMetaPills.innerHTML = ''; return;
   }
-  sGrid.innerHTML = filtered.map((s, i) => {
+  schoolPageCount = Math.ceil(filtered.length / SCHOOLS_PER_PAGE);
+  schoolPage = Math.min(schoolPage, schoolPageCount);
+  const firstSchool = (schoolPage - 1) * SCHOOLS_PER_PAGE;
+  const visibleSchools = filtered.slice(firstSchool, firstSchool + SCHOOLS_PER_PAGE);
+  sGrid.innerHTML = visibleSchools.map((s, i) => {
     const feeDisplay = s.monthly === null ? '<span class="val">Contact school</span>'
       : s.monthly === 0 ? '<span class="val free">Free</span>'
       : `<span class="val">${pkr(s.monthly)}</span>`;
@@ -2996,7 +3064,9 @@ function renderSchools() {
       </article>
     `;
   }).join('');
-  sMetaCount.innerHTML = `Showing <strong>${filtered.length}</strong> school${filtered.length !== 1 ? 's' : ''}`;
+  const lastSchool = firstSchool + visibleSchools.length;
+  sMetaCount.innerHTML = `Showing <strong>${firstSchool + 1}–${lastSchool}</strong> of <strong>${filtered.length}</strong> schools`;
+  renderSchoolPagination();
   const pills = [];
   if (stage !== 'all') pills.push(`Level: ${stageLabel(stage)}`);
   if (board !== 'all') pills.push(`Board: ${board}`);
@@ -3006,6 +3076,29 @@ function renderSchools() {
   if (sch === 'yes') pills.push('Aid only');
   sMetaPills.innerHTML = pills.map(p => `<span class="meta-pill">${p}</span>`).join('');
 }
+sPagination.addEventListener('click', event => {
+  const button = event.target.closest('button[data-school-page]');
+  if (button) goToSchoolPage(Number(button.dataset.schoolPage));
+});
+let schoolSwipeStart = null;
+sGrid.addEventListener('touchstart', event => {
+  if (schoolPageCount <= 1 || event.target.closest('a,button,input,select,textarea')) {
+    schoolSwipeStart = null;
+    return;
+  }
+  const touch = event.changedTouches[0];
+  schoolSwipeStart = { x: touch.clientX, y: touch.clientY };
+}, { passive: true });
+sGrid.addEventListener('touchend', event => {
+  if (!schoolSwipeStart) return;
+  const touch = event.changedTouches[0];
+  const deltaX = touch.clientX - schoolSwipeStart.x;
+  const deltaY = touch.clientY - schoolSwipeStart.y;
+  schoolSwipeStart = null;
+  if (Math.abs(deltaX) < 55 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+  goToSchoolPage(schoolPage + (deltaX < 0 ? 1 : -1));
+}, { passive: true });
+sGrid.addEventListener('touchcancel', () => { schoolSwipeStart = null; }, { passive: true });
 function resetSchoolFilters() {
   sStage.value = 'all'; sBoard.value = 'all'; sType.value = 'all';
   sArea.value = 'all'; sFee.value = ''; sScholarship.value = 'all';
